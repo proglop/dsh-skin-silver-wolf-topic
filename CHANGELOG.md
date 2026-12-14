@@ -3,6 +3,11 @@
 本项目版本号遵循语义化版本；`dshCompatibility` 表示已验证的 DSH Desktop 版本。
 
 
+## 2.0.1 — 2026-12-14
+
+- 完善 2.0.0 文档：README 增加「银狼骇入窗口」功能介绍、INSTALL 更新安装验证与排查说明、SELECTORS 更新 0.3.0 选择器基准和规则说明。
+- 新增预览图 `preview/hack-windows.png`，展示大窗口与多个已完成小窗口效果；README 与 `screenshots.json` 已引用。
+
 ## 2.0.0 — 2026-12-14
 
 首个面向 **DSH Desktop 0.3.0-rc.2** 的正式版本，汇总 1.1.x 之后的界面、适配与骇入窗口改进。
