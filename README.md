@@ -37,6 +37,19 @@ It ships its own `settings → 皮肤` page and does **not** depend on the legac
 - 设置页/portal 与主界面共用同一套皮肤 token；不再出现“主界面有皮肤、设置页还是官方灰底”的割裂
 - 浅色外观下同样强制 `data-ds-dark-theme`，外部插件侧栏（如 `dsh-context`）不再回退为白色
 - 不引入外部字体；不修改第三方插件内容
+- **银狼骇入窗口**：工作状态显示大窗口（工作时间、流动进度、活动行），工具调用弹出小窗口（完成状态、图标居中、可拖动/关闭），提问步骤自动收起小窗口并显示提示
+- 可在「设置 → 皮肤 → 银狼 · 骇入小窗口」调整同时出现的小窗口上限（1–40，默认 18，修改即时生效）
+
+### 银狼骇入窗口
+
+![银狼骇入窗口：大窗口与多个小窗口](https://raw.githubusercontent.com/proglop/dsh-skin-silver-wolf-topic/main/preview/hack-windows.png)
+
+*银狼骇入窗口效果：中央为「银狼工作中」大窗口，周围为工具调用产生的已完成小窗口。*
+
+- **大窗口**：DSH 进入工作状态时出现在桌面中央，显示「工作时间」计时、单块流动进度和底部当前活动行。可按住拖动，位置限制在屏幕内；非工作状态时移出桌面，重新进入工作状态时回到中央。
+- **小窗口**：每次工具调用会弹出一个小窗口，显示调用名称、完成状态（绿色「已完成√」）和居中的图标；支持拖动、右上角按钮关闭以及点击小窗口本身关闭。
+- **提问步骤联动**：DSH 进入 `ask_user_question` / 计划确认的提问步骤时，所有小窗口立即关闭并暂停生成，大窗口上方显示「问你点事，回答我就行」；回答后自动恢复。
+- **窗口上限**：在「设置 → 皮肤 → 银狼 · 骇入小窗口」中调整 1–40 的上限（默认 18），修改即时生效。
 
 ## 环境要求
 
@@ -75,7 +88,7 @@ github:proglop/dsh-skin-silver-wolf-topic
 
 ### 方式 C：本地 `.tgz` 安装（开发/离线）
 
-在插件安装入口选择本仓库 `dist/dsh-skin-silver-wolf-topic-1.1.5.tgz`，或直接把
+在插件安装入口选择本仓库 `dist/dsh-skin-silver-wolf-topic-2.0.0.tgz`，或直接把
 解包后的包目录作为本地插件安装。安装后同样需要完全退出并重新打开 DSH。
 
 ### 升级与卸载
@@ -99,11 +112,9 @@ github:proglop/dsh-skin-silver-wolf-topic
 
 ## 兼容性与已知限制
 
-- 选择器基准是 **DSH Desktop 0.3.0-rc.2**，并保留 0.2.x 的旧哈希兜底；CSS module 哈希类名可能随 DSH
+- 选择器基准是 **DSH Desktop 0.3.0-rc.2**，并保留 0.2.x 的旧哈希与旧服务路径兜底；旧版本没有逐个实际启动验证。CSS module 哈希类名可能随 DSH
   升级变化。技术细节和审计脚本见 [SELECTORS.md](https://github.com/proglop/dsh-skin-silver-wolf-topic/blob/main/SELECTORS.md)。
-- **左上角“应用”菜单是 Electron 原生系统菜单，不是网页 DOM**。它的系统圆角
-  由 Windows 绘制，皮肤 CSS 无法修改；如需直角只能改 DSH 外壳层（隐藏/替换
-  原生菜单），这不属于皮肤包，且可能被 DSH 升级覆盖。
+- **左上角“应用 / 编辑”按钮**位于 Windows 标题栏的 preload shadow root 中，皮肤会注入样式将其改为直角与皮肤配色；**点击后弹出的系统菜单弹层**由 Windows 原生绘制，其圆角与样式无法由 CSS 修改。
 - Windows 原生标题栏、窗口圆角、内嵌浏览器/iframe/canvas 终端内容不在皮肤
   作用域内。
 - 本包不重写第三方插件；第三方插件的硬编码颜色不受本皮肤控制。
@@ -115,7 +126,7 @@ github:proglop/dsh-skin-silver-wolf-topic
 
 ```sh
 npm pack --dry-run     # 检查实际进入 tarball 的文件
-npm pack               # 生成 dsh-skin-silver-wolf-topic-1.1.5.tgz
+npm pack               # 生成 dsh-skin-silver-wolf-topic-2.0.0.tgz
 npm publish --access public
 ```
 

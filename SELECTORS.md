@@ -1,7 +1,7 @@
 # 选择器覆盖清单
-本清单基准为 DSH Desktop 0.3.0-rc.2，并保留 0.2.1-rc.2/rc.3/rc.5、0.2.2-rc.1/rc.3/rc.5 的旧哈希名作为兼容。升级 DSH 后请用第 11 节的审计脚本重新核对，不要直接套用到新版本。
+本清单基准为 DSH Desktop 0.3.0-rc.2，并保留 0.2.1-rc.5、0.2.2-rc.1/rc.3/rc.5 的旧哈希名作为兼容（旧版未逐个实机验证）。升级 DSH 后请用第 11 节的审计脚本重新核对，不要直接套用到新版本。
 
-作用域为 `body[data-dsh-silver-wolf]`。主题 alias 令牌挂在 `body[data-dsh-silver-wolf]`，以便设置窗口/portal 继承同一套皮肤色；设置页使用 `[data-shortcut-modal="settings"]` 与 `AnXs9G_*` 选择器。基准 DOM：DSH Desktop **0.2.2-rc.3**；rc.3 仍使用 `mP3x-q_* / an3WzG_* / wtg9ga_*`，管理页与皮肤视觉一起由本包的 client 提供。浅色外观不再使用浅色令牌，和深色共用同一套 body 级深色 token。哈希类名会随 DSH 升级变化；本清单同时列出较稳定的属性/角色选择器。
+作用域为 `body[data-dsh-silver-wolf]`。主题 alias 令牌挂在 `html body[data-dsh-silver-wolf]`（高于官方 `body[data-ds-dark-theme]`），以便设置窗口/portal 与 0.3.0 新组件继承同一套皮肤色；设置页使用 `[data-shortcut-modal="settings"]` 与 `AnXs9G_*` 选择器。基准 DOM：DSH Desktop **0.3.0-rc.2**；`mP3x-q_* / an3WzG_* / wtg9ga_*` 与旧版哈希并存保留。0.3.0 新增的 `V7pFBG_pageBar[data-natural]::before` 粘性标题遮罩已补上 4px 网格；`V7pFBG_*` 插件页、会话面板、文档预览等 0.3.0 类名在 skin.css 第 16 节。浅色外观不再使用浅色令牌，和深色共用同一套深色 token。哈希类名会随 DSH 升级变化；本清单同时列出较稳定的属性/角色选择器。
 
 ## 1. 全局圆角兜底
 
