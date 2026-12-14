@@ -36,7 +36,7 @@ body[data-dsh-silver-wolf] {
   --sw-glow-blue: rgb(93 121 255 / 48%);
   --sw-glow-cyan: rgb(98 230 255 / 42%);
   --sw-composer-border: #465a8c;
-  --sw-wallpaper-opacity: 0.24;
+  --sw-wallpaper-opacity: 0.19;
 
   /* LV999 light palette can rebind only these aliases. */
   --sw-theme-canvas: var(--sw-base-900);
@@ -51,10 +51,12 @@ body[data-dsh-silver-wolf] {
   background-color: var(--sw-theme-canvas);
 }
 
-body[data-dsh-silver-wolf] {
+html body[data-dsh-silver-wolf] {
   /* DSH semantic tokens. Colors only; no font, width, or spacing tokens.
      Applied at the document level so DSH 0.2.2's separate Settings window
-     (which portals its panel to document.body) inherits the skin palette. */
+     (which portals its panel to document.body) inherits the skin palette.
+     html+body raises specificity above DSH's body[data-ds-dark-theme] block
+     so the skin palette wins regardless of stylesheet load order (0.3.0). */
   --dsw-radius-xs: 0px;
   --dsw-radius-sm: 0px;
   --dsw-radius-md: 0px;
@@ -179,6 +181,46 @@ body[data-dsh-silver-wolf] {
   --dsw-shadow-lv2: 5px 5px 0 rgb(0 0 0 / 44%);
   --dsw-shadow-lv3: 7px 7px 0 rgb(0 0 0 / 50%);
 
+  /* DSH 0.3.0 semantic tokens (document preview, cards, hovercards, diffs). */
+  --dsw-alias-bg-document-preview: var(--sw-base-950);
+  --dsw-alias-bg-document-selection: #1b2b52;
+  --dsw-alias-label-document-preview: var(--sw-text-200);
+  --dsw-alias-card-fill: var(--sw-panel-900);
+  --dsw-alias-card-fill-hover: var(--sw-panel-850);
+  --dsw-alias-card-tile-fill: var(--sw-panel-850);
+  --dsw-alias-hovercard-bg: var(--sw-panel-800);
+  --dsw-alias-hovercard-label-primary: var(--sw-text-100);
+  --dsw-alias-hovercard-label-secondary: var(--sw-text-200);
+  --dsw-alias-hovercard-label-tertiary: var(--sw-text-300);
+  --dsw-alias-hovercard-state-done: var(--sw-cyan-500);
+  --dsw-alias-hovercard-state-error: #ff596f;
+  --dsw-alias-border-selected: var(--sw-blue-500);
+  --dsw-alias-appearance-selected-fill: var(--sw-panel-800);
+  --dsw-alias-appearance-selected-border: var(--sw-blue-600);
+  --dsw-alias-button-contrast-fill: var(--sw-panel-800);
+  --dsw-alias-button-ghost-active-hover: #1b2b52;
+  --dsw-alias-file-diff-added-bg: #12261f;
+  --dsw-alias-file-diff-added-gutter: #0d1f19;
+  --dsw-alias-file-diff-added-marker: #2e6a4f;
+  --dsw-alias-file-diff-deleted-bg: #2a141b;
+  --dsw-alias-file-diff-deleted-gutter: #1f0e14;
+  --dsw-alias-file-diff-deleted-marker: #8a3a4b;
+  --dsw-alias-code-diff-added: rgb(83 231 189 / 14%);
+  --dsw-alias-code-diff-deleted: rgb(255 89 111 / 14%);
+  --dsw-alias-state-done-primary: var(--sw-blue-500);
+  --dsw-alias-state-warn-label: #ffd27a;
+  --dsw-alias-switch-thumb: var(--sw-text-100);
+  --dsw-alias-toast-action: var(--sw-cyan-400);
+  --dsw-alias-tooltip-label: var(--sw-text-100);
+  --dsw-alias-trajectory-accent: var(--sw-blue-500);
+  --dsw-alias-markdown-tag: var(--sw-panel-800);
+  --dsw-alias-json-tree-property: #b9c8ff;
+  --dsw-alias-json-tree-keyword: #f6a6d0;
+  --dsw-alias-json-tree-number: #8fd3ff;
+  --dsw-alias-json-tree-string: #9be3b4;
+  --dsw-alias-json-tree-punctuation: var(--sw-text-200);
+  --dsw-alias-json-tree-icon: var(--sw-text-300);
+  --dsw-alias-json-tree-hover: #16203a;
 }
 
 /* Light appearance intentionally uses the same blue-violet dark palette as
@@ -787,8 +829,7 @@ body[data-dsh-silver-wolf] [class*="_avatar"] {
   pointer-events: none;
   user-select: none;
   opacity: var(--sw-wallpaper-opacity, 0.24);
-  filter: saturate(0.82) brightness(0.78) contrast(1.03);
-  will-change: transform, opacity;
+  contain: paint;
   backface-visibility: hidden;
   clip-path: polygon(
     0 28px,
@@ -818,18 +859,8 @@ body[data-dsh-silver-wolf] [class*="_avatar"] {
   -webkit-user-drag: none;
 }
 
-.sw-wallpaper-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0 2px,
-    rgb(6 8 18 / 14%) 2px 3px
-  );
-  mix-blend-mode: multiply;
-}
+/* The full-size multiply scanline overlay was removed: blending a
+   ~1200px layer on every paint cost more than it added visually. */
 
 [data-content-phase="hero"] .sw-wallpaper-frame {
   top: 44%;
@@ -1114,19 +1145,34 @@ body[data-dsh-silver-wolf] .swh-window {
   border: 1px solid var(--sw-line-700, #465a8c);
   box-shadow: 0 0 0 1px rgba(6, 9, 20, 0.9), 0 18px 46px rgba(0, 0, 0, 0.55);
   overflow: hidden;
+  pointer-events: auto;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+body[data-dsh-silver-wolf] .swh-main.is-dragging,
+body[data-dsh-silver-wolf] .swh-window.is-dragging {
+  cursor: grabbing;
 }
 body[data-dsh-silver-wolf] .swh-main {
   left: 50%;
-  top: 14%;
+  top: 50%;
+  z-index: 1;
   width: min(520px, 46vw);
-  transform: translate(-50%, 0) scale(0.98);
+  /* Park the panel fully below the desktop while no task is running so its
+     invisible hit area (and the logo) can never be grabbed off-screen. */
+  transform: translate(-50%, calc(-50% + 130vh)) scale(0.98);
   clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
   opacity: 0;
-  transition: opacity 300ms linear, transform 300ms ease-out;
+  transition: opacity 300ms linear;
 }
 body[data-dsh-silver-wolf] .swh-root.is-in.is-ready .swh-main {
   opacity: 1;
-  transform: translate(-50%, 0) scale(1);
+  /* Snap straight to the desktop center as soon as work actually starts. */
+  transform: translate(-50%, -50%) scale(1);
+}
+body[data-dsh-silver-wolf] .swh-root:not(.is-ready) .swh-main {
+  pointer-events: none;
 }
 body[data-dsh-silver-wolf] .swh-main::after {
   content: "";
@@ -1175,60 +1221,76 @@ body[data-dsh-silver-wolf] .swh-main-logo {
   flex: none;
   image-rendering: pixelated;
   filter: drop-shadow(0 0 12px rgba(130, 110, 255, 0.55));
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 body[data-dsh-silver-wolf] .swh-main-core {
   flex: 1 1 auto;
   min-width: 0;
+}
+body[data-dsh-silver-wolf] .swh-main-ask {
+  margin-bottom: 3px;
+  color: var(--sw-pink-500, #ff4f86);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 8px rgba(255, 79, 134, 0.35);
+}
+body[data-dsh-silver-wolf] .swh-main-ask[hidden] {
+  display: none;
 }
 body[data-dsh-silver-wolf] .swh-main-caption {
   font-size: 11px;
   letter-spacing: 0.3em;
   color: var(--sw-text-300, #6d779b);
 }
-body[data-dsh-silver-wolf] .swh-main-percent {
-  font-size: clamp(34px, 3.4vw, 46px);
-  line-height: 1.05;
+body[data-dsh-silver-wolf] .swh-main-clock {
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.1;
   color: #f2f0ff;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
   text-shadow: 0 0 14px rgba(140, 120, 255, 0.45);
 }
-body[data-dsh-silver-wolf] .swh-main-percent em {
-  font-style: normal;
-  font-size: 0.52em;
-  color: var(--sw-pink-400, #ff7fb0);
-  margin-left: 2px;
-}
-body[data-dsh-silver-wolf] .swh-main-bar {
+body[data-dsh-silver-wolf] .swh-main-runner-track {
   position: relative;
-  height: 9px;
+  height: 30px;
   margin-top: 10px;
   border: 1px solid rgba(150, 175, 255, 0.4);
   background: rgba(8, 12, 26, 0.85);
+  overflow: hidden;
 }
-body[data-dsh-silver-wolf] .swh-main-bar::before {
+body[data-dsh-silver-wolf] .swh-main-runner-track::before {
   content: "";
   position: absolute;
   inset: 2px;
-  background: repeating-linear-gradient(135deg, rgba(160, 185, 255, 0.22) 0 2px, transparent 2px 5px);
+  background: repeating-linear-gradient(135deg, rgba(160, 185, 255, 0.14) 0 2px, transparent 2px 6px);
 }
-body[data-dsh-silver-wolf] .swh-main-bar i {
-  display: block;
-  height: 100%;
-  width: 2%;
+body[data-dsh-silver-wolf] .swh-main-runner {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 0;
+  width: 32%;
   background: linear-gradient(90deg, #3f7dff, #9a6bff 60%, #ff6fae);
-  box-shadow: 0 0 12px rgba(120, 130, 255, 0.8);
-  transition: width 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 0 12px rgba(120, 130, 255, 0.7);
+  animation: swh-runner 2.4s linear infinite;
+}
+@keyframes swh-runner {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(312.5%); }
 }
 body[data-dsh-silver-wolf] .swh-main-activity {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 34px;
+  min-height: 28px;
   margin: 0 14px;
-  padding: 7px 6px;
+  padding: 5px 6px;
   border-top: 1px solid rgba(110, 140, 220, 0.24);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 10px;
+  line-height: 14px;
   overflow: hidden;
 }
 body[data-dsh-silver-wolf] .swh-act-tag {
@@ -1249,26 +1311,14 @@ body[data-dsh-silver-wolf] .swh-act-text {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  font-size: 10px;
+  line-height: 14px;
   color: var(--sw-text-100, #98a1c4);
   opacity: 0.95;
 }
-body[data-dsh-silver-wolf] .swh-main-foot {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  padding: 6px 20px 10px;
-  border-top: 1px dashed rgba(110, 140, 220, 0.28);
-  font-size: 11px;
-  color: var(--sw-cyan-300, #7fe3ff);
-}
-body[data-dsh-silver-wolf] .swh-main-count {
-  flex: none;
-  color: var(--sw-text-300, #6d779b);
-  letter-spacing: 0.12em;
-}
 body[data-dsh-silver-wolf] .swh-window {
   width: 300px;
+  z-index: 2;
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
   opacity: 0;
   transform: translateY(6px) scale(0.97);
@@ -1294,54 +1344,122 @@ body[data-dsh-silver-wolf] .swh-window-head {
   letter-spacing: 0.18em;
   color: #ddd8ff;
 }
-body[data-dsh-silver-wolf] .swh-window-pct {
-  color: var(--sw-pink-400, #ff7fb0);
-  letter-spacing: 0.06em;
+body[data-dsh-silver-wolf] .swh-window-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+body[data-dsh-silver-wolf] .swh-window-status {
+  flex: none;
+  color: #6ee7a0;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 8px rgba(110, 231, 160, 0.35);
+}
+body[data-dsh-silver-wolf] .swh-window-close {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid rgba(160, 150, 255, 0.45);
+  background: transparent;
+  color: #cfc8ff;
+  font: inherit;
+  font-size: 12px;
+  line-height: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+body[data-dsh-silver-wolf] .swh-window-close:hover {
+  border-color: #ff6fae;
+  color: #ff9ec6;
+  background: rgba(255, 111, 174, 0.12);
 }
 body[data-dsh-silver-wolf] .swh-window-body {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px 12px;
+  justify-content: center;
+  padding: 14px 12px 16px;
 }
 body[data-dsh-silver-wolf] .swh-window-logo {
-  width: 44px;
+  width: 56px;
   height: auto;
   flex: none;
   image-rendering: pixelated;
-  opacity: 0.85;
-}
-body[data-dsh-silver-wolf] .swh-window-meta {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-body[data-dsh-silver-wolf] .swh-window-line {
-  display: block;
-  font-size: 10px;
-  color: var(--sw-cyan-300, #7fe3ff);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  opacity: 0.85;
-}
-body[data-dsh-silver-wolf] .swh-window-bar {
-  height: 5px;
-  margin-top: 8px;
-  border: 1px solid rgba(130, 160, 240, 0.35);
-  background: rgba(7, 10, 22, 0.9);
-}
-body[data-dsh-silver-wolf] .swh-window-bar i {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #3f7dff, #b06bff);
+  opacity: 0.9;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 @media (prefers-reduced-motion: reduce) {
   body[data-dsh-silver-wolf] .swh-main::after {
     animation: none;
     opacity: 0;
   }
+  body[data-dsh-silver-wolf] .swh-main-runner {
+    animation: none;
+  }
   body[data-dsh-silver-wolf] .swh-main,
   body[data-dsh-silver-wolf] .swh-window {
     transition: none;
   }
+}
+
+/* --------------------------------------------------------------------------
+   16. DSH Desktop 0.3.0-rc.2 compatibility.
+   0.3.0 split several UI packages and renamed hashes. Old selectors above
+   stay in place for 0.2.x; these additive rules map the new names to the
+   same skin palette and shapes. Tokens above work on every version.
+   -------------------------------------------------------------------------- */
+body[data-dsh-silver-wolf] [class*="Zf6DNq_actionRow"] [class*="Zf6DNq_actions"] > button:first-child {
+  background: #141821 !important;
+  color: var(--sw-text-200) !important;
+  border: 1px solid #2a3143 !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 5%) !important;
+}
+body[data-dsh-silver-wolf] [class*="Zf6DNq_actionRow"] [class*="Zf6DNq_actions"] > button:first-child:hover {
+  background: #1c2230 !important;
+  color: var(--sw-text-100) !important;
+}
+body[data-dsh-silver-wolf] [class*="Zf6DNq_actionRow"] [class*="Zf6DNq_actions"] > button:last-child {
+  background: var(--sw-blue-600) !important;
+  color: #f8fbff !important;
+  border: 1px solid rgb(126 151 255 / 35%) !important;
+}
+body[data-dsh-silver-wolf] :is(
+  [class*="Zf6DNq_card"],
+  [class*="Nksazq_card"],
+  [class*="wnLwla_card"],
+  [class*="ZG377q_card"]
+) {
+  background: var(--sw-panel-900) !important;
+  border-color: var(--sw-line-600) !important;
+  box-shadow: 5px 5px 0 rgb(0 0 0 / 40%) !important;
+}
+body[data-dsh-silver-wolf] :is(
+  [class*="_3R73eq_page"],
+  [class*="_3R73eq_preview"],
+  [class*="NYOO6G_renderer"],
+  [class*="NYOO6G_code"]
+) {
+  background-color: transparent !important;
+}
+body[data-dsh-silver-wolf] :is(
+  [class*="_3R73eq_header"],
+  [class*="_3R73eq_path"],
+  [class*="JAd_rG_document"]
+) {
+  color: var(--sw-text-100) !important;
+}
+
+/* 0.3.0 plugin manager paints an opaque sticky header over the ambient grid.
+   Keep the header opaque for scrolled content but carry the pixel grid with it. */
+body[data-dsh-silver-wolf] .V7pFBG_pageBar[data-natural]::before {
+  background-color: var(--sw-base-900) !important;
+  background-image:
+    linear-gradient(rgb(98 230 255 / 3.2%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(98 230 255 / 3.2%) 1px, transparent 1px) !important;
+  background-size: 4px 4px !important;
+  background-attachment: fixed !important;
 }

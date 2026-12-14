@@ -2,7 +2,7 @@
 
 ## 前置条件
 
-- **DSH Desktop 0.2.2-rc.5**（选择器同时兼容 0.2.1-rc.2/rc.3/rc.5、0.2.2-rc.1/rc.3）
+- **DSH Desktop 0.3.0-rc.2**（同时保留 0.2.1-rc.5、0.2.2-rc.1/rc.3/rc.5 的旧选择器与服务兼容兜底）
 - 只安装本包即可。本包**内置多皮肤管理器**，不再依赖外部
   `dsh-skin-manager`；bundle patch 只插入一个 `ui-skin-silver-wolf` loader 行。
 - 如果之前装过旧的 `dsh-skin-manager`，不要按旧文档再安装；在新管理器的
