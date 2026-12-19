@@ -1407,7 +1407,7 @@ body[data-dsh-silver-wolf] .swh-window-logo {
 }
 
 /* --------------------------------------------------------------------------
-   16. DSH Desktop 0.3.0-rc.2 compatibility.
+   16. DSH Desktop 0.3.0-rc.2 / 0.3.0-rc.3 compatibility.
    0.3.0 split several UI packages and renamed hashes. Old selectors above
    stay in place for 0.2.x; these additive rules map the new names to the
    same skin palette and shapes. Tokens above work on every version.
@@ -1451,6 +1451,13 @@ body[data-dsh-silver-wolf] :is(
   [class*="JAd_rG_document"]
 ) {
   color: var(--sw-text-100) !important;
+}
+
+
+/* 0.3.0-rc.3 question composer: auto-reject / countdown status. */
+body[data-dsh-silver-wolf] [class*="wnLwla_waitStatus"] {
+  color: var(--sw-text-200) !important;
+  font-variant-numeric: tabular-nums;
 }
 
 /* 0.3.0 plugin manager paints an opaque sticky header over the ambient grid.
