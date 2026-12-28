@@ -44,7 +44,7 @@ function walkFiles(relativeDir) {
 describe('static: version and compatibility', () => {
   test('package.json version, client VERSION and the skin.css header agree', () => {
     assert.match(pkg.version, /^\d+\.\d+\.\d+$/)
-    assert.equal(pkg.version, '2.1.0')
+    assert.equal(pkg.version, '2.1.1')
     assert.equal(clientVersion, pkg.version)
     assert.equal(cssHeaderVersion, pkg.version)
   })
@@ -257,6 +257,13 @@ describe('static: client/host contract and CSS', () => {
     assert.ok(css.includes('::-webkit-scrollbar'), 'webkit scrollbar styling expected')
     assert.ok(css.includes('data-sw-accent'))
     assert.ok(css.includes('data-sw-motion'))
+  })
+
+  test('composer editor shows no underline/box-shadow when focused or selected (2.1.1 regression)', () => {
+    const editorFocusRule = css.match(/\[data-composer-card\]\s+:is\(\[contenteditable="true"\],\s*textarea\):focus[\s\S]*?\{([^}]*)\}/)
+    assert.ok(editorFocusRule, 'expected composer editor focus rule')
+    assert.match(editorFocusRule[1], /box-shadow:\s*none\s*!important/, 'editor focus must clear box-shadow')
+    assert.equal(/inset\s+0\s+-2px|--sw-cyan/.test(editorFocusRule[1]), false, 'editor focus rule must not draw a cyan underline')
   })
 
   test('skin.css url() references exist and no external resources are loaded', () => {

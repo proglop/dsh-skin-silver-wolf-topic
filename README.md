@@ -8,7 +8,7 @@
 
 A tunable, dark-only, blue-violet pixel skin for DSH Desktop with a built-in multi-skin manager, accent/motion/wallpaper/hack-window controls and live tool windows. It ships its own **Settings → Skins** page and does **not** depend on the legacy `dsh-skin-manager` package.
 
-当前版本：**2.1.0**（适配 DSH Desktop **0.4.0-rc.1**）。版本号以 `package.json`、`lib/client.js` 的 `VERSION` 与 `CHANGELOG.md` 为准；`skin.json` 只记录 `dshCompatibility`（当前 `0.4.0rc1`），不是版本号来源，也不能代替 `package.json` 的 `engines.dsh`（当前为 `^0.4.0-rc.1`）。
+当前版本：**2.1.1**（适配 DSH Desktop **0.4.0-rc.1**）。版本号以 `package.json`、`lib/client.js` 的 `VERSION` 与 `CHANGELOG.md` 为准；`skin.json` 只记录 `dshCompatibility`（当前 `0.4.0rc1`），不是版本号来源，也不能代替 `package.json` 的 `engines.dsh`（当前为 `^0.4.0-rc.1`）。
 
 ![银狼 · 像素骇入预览](https://raw.githubusercontent.com/proglop/dsh-skin-silver-wolf-topic/main/preview/dark.webp)
 
@@ -147,7 +147,7 @@ GitHub 源安装可能受 pnpm 的 git 依赖安全策略影响；若安装失�
 
 ### 方式 C：本地 `.tgz` / 包目录安装（开发/离线）
 
-在插件安装入口选择本仓库最新的 tgz，例如 `dist/dsh-skin-silver-wolf-topic-2.1.0.tgz`，或解包后选择包含 `package.json` 的目录。安装后需要完全退出并重新打开 DSH。npm 发布包只包含 `package.json` 的 `files` 白名单；仓库里的 `dist/` 不在 npm 包内。
+在插件安装入口选择本仓库最新的 tgz，例如 `dist/dsh-skin-silver-wolf-topic-2.1.1.tgz`，或解包后选择包含 `package.json` 的目录。安装后需要完全退出并重新打开 DSH。npm 发布包只包含 `package.json` 的 `files` 白名单；仓库里的 `dist/` 不在 npm 包内。
 
 ### 升级与卸载
 
@@ -245,7 +245,7 @@ dsh-skin-silver-wolf-topic/
 ├─ package.json
 ├─ cordis.patch.yml        # 唯一的 ui-skin-silver-wolf bundle 行
 ├─ skin.json               # 皮肤清单；preview.dark 指向 preview/dark.webp
-├─ skin.css                # 真实加载的皮肤样式（2.1.0，0.4.0-rc.1 基准）
+├─ skin.css                # 真实加载的皮肤样式（2.1.1，0.4.0-rc.1 基准）
 ├─ lib/
 │  ├─ index.js             # 资产路由 + 内置多皮肤管理 API + active 持久化
 │  └─ client.js            # 皮肤视觉注入 + 主题调校 + 设置页管理器 + 骇入窗口

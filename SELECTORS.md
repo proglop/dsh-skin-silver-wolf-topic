@@ -2,7 +2,7 @@
 
 本文件记录 `skin.css` 覆盖了 DSH Desktop 的哪些 DOM、哪些 CSS Modules 类名/属性、哪些稳定的数据属性和令牌，以及升级 DSH 后如何审计。它同时服务于维护者和排查“某个区域又变回官方样式”的用户。
 
-**当前基准：DSH Desktop 0.4.0-rc.1（皮肤 2.1.0，`engines.dsh: ^0.4.0-rc.1`）。** 2.1.0 只按 0.4.0-rc.1 的构建产物校对选择器与 CSS Modules 类名；0.2.x / 0.3.x 的旧哈希回退已删除，不再支持。
+**当前基准：DSH Desktop 0.4.0-rc.1（皮肤 2.1.1，`engines.dsh: ^0.4.0-rc.1`）。** 2.1.x 只按 0.4.0-rc.1 的构建产物校对选择器与 CSS Modules 类名；0.2.x / 0.3.x 的旧哈希回退已删除，不再支持。
 
 ## 0. 阅读须知与作用域
 
@@ -16,7 +16,7 @@
 - **语义 token** 挂在 `html body[data-dsh-silver-wolf]`，高于官方 `body` / `body[data-ds-dark-theme]` 的特异性。注意 macOS 上官方 `html[data-platform='darwin'] body[data-ds-dark-theme]` 对 `--dsw-specific-menu` 等少量 token 的特异性更高，属于当前未覆盖的边界（见 1.2）。
 - **哈希类名**（如 `mP3x-q_*`、`an3WzG_*`、`wtg9ga_*`、`AnXs9G_*`、`Zf6DNq_*`、`_3R73eq_*`、`JAd_rG_*`、`V7pFBG_*`、`GRgSLq_*`）由 Vite CSS Modules 生成，会随 DSH 构建变化。`skin.css` 里所有 `[class*="_..."]` / `[class*="..._..."]` 属性子串选择器，以及 `lib/client.js` 里的类名查询，均已在 **0.4.0-rc.1 安装包构建产物**中逐项 grep 校对；**升级 DSH 后必须重新 grep**。
 - 稳定属性优先：`data-composer-card`、`data-composer-seat`、`data-conversation-content`、`data-content-phase`、`data-chat-flow-kind`、`data-tool`、`data-question-key`、`data-menu-material`、`data-document-preview`、`data-textpreview-*`、`data-code-viewer`、`data-shortcut-modal="settings"`、`data-slot="sidebar.settings"`、`role=*` 等。
-- 样式加载顺序：`apply()` 先注入 `.swm-*` 管理器样式并注册 `settings.section`（`id=skins`、`order=20`），随后请求 Host `/api/skin-manager/list` 读取权威 active 状态。缓存键 `dsh.skin-manager.active.v1` 仅用于首屏防白屏与 Host 不可用时的回退：缓存为 `silver-wolf` 时先安装 boot guard；Host 确认 active 为 `silver-wolf`（或请求失败回退缓存）后才注入 `/skin-assets/silver-wolf/skin.css?v=2.1.0`，并在样式加载成功后启动视觉层。Host 判定为其它皮肤时移除 boot guard；样式加载失败则保持官方界面，管理器设置页仍然可用。
+- 样式加载顺序：`apply()` 先注入 `.swm-*` 管理器样式并注册 `settings.section`（`id=skins`、`order=20`），随后请求 Host `/api/skin-manager/list` 读取权威 active 状态。缓存键 `dsh.skin-manager.active.v1` 仅用于首屏防白屏与 Host 不可用时的回退：缓存为 `silver-wolf` 时先安装 boot guard；Host 确认 active 为 `silver-wolf`（或请求失败回退缓存）后才注入 `/skin-assets/silver-wolf/skin.css?v=2.1.1`，并在样式加载成功后启动视觉层。Host 判定为其它皮肤时移除 boot guard；样式加载失败则保持官方界面，管理器设置页仍然可用。
 - `skin.css` 按编号组织：1 颜色层/强调色/令牌、2 全局圆角兜底与画布、3 实心面板/菜单、4 文本/链接/焦点/阅读区、5 Composer/输入/按钮、6 聊天行/卡片、7 银狼部件、8 壁纸、9 扫描线/闪烁、10 滚动条、11 减少动效与动效档、12 窄窗口、13 设置页、14 外部侧栏、15 骇入窗口、16 DSH 0.4 组件映射、17 强制颜色。
 
 ## 1. 颜色层、强调色、骇入调色与语义令牌
@@ -166,7 +166,7 @@ body[data-dsh-silver-wolf] :is(
 | `[data-composer-card]::before` | 外层 1px 边框面，`z-index: -2`，右上 14px / 左下 22px 切角；默认 `--sw-composer-border`（`#52689e`），带 `background-color/filter` 120ms 过渡 |
 | `[data-composer-card]::after` | 内层网格面，`inset: 1px`、`z-index: -1`，右上 13px / 左下 21px 切角；4px 点阵 + 细格栅 + 顶部蓝紫渐隐 |
 | `[data-composer-card]:focus-within::before` | 焦点态边框改为 `--sw-blue-500`，`drop-shadow(0 0 4px rgb(93 121 255 / 55%))` |
-| `[data-composer-card] :is([contenteditable="true"], textarea):focus-visible` | `outline: none`，但保留 **`box-shadow: inset 0 -2px 0 var(--sw-cyan-500)` 的底部青线**；与容器的蓝边共同作为键盘焦点指示 |
+| `[data-composer-card] :is([contenteditable="true"], textarea):focus`、`:focus-visible` | `outline: none`、`box-shadow: none`；常规/聚焦/选中状态外观一致，不绘制额外的下划线；聚焦提示仅由容器 `focus-within::before` 的蓝边承担 |
 | `[data-composer-card] [contenteditable="true"], [data-composer-card] textarea` | 透明底、`--sw-text-100` 字、`--sw-cyan-500` 光标、无边框/阴影 |
 | `input:not([type="range"]):not([type="checkbox"]):not([type="radio"])`、`textarea`、`select` | 实心输入底 `--sw-input-900`、1px `--sw-line-500` 边、内阴影、文本色 |
 | `:is(input, textarea)::placeholder` | `--sw-text-400` 占位色 |
@@ -255,7 +255,7 @@ JS `installAvatarPins()` 只给位于 `.wtg9ga_root`、`[data-slot="sidebar.sett
 
 设置项（`dsh.skin-settings.v1 -> silver-wolf`）：`wallpaperEnabled`（默认 `true`，关闭时 JS 不挂载/移除 frame）、`wallpaperOpacity`（6–60，默认 19，写入 `--sw-wallpaper-opacity` = 值/100）、`wallpaperPosition`（`top`/`center`/`bottom` → `--sw-wallpaper-top` 为 `40%`/`47%`/`54%`）。`<=720px` 时 `.sw-wallpaper-frame` 另有 `opacity: calc(var(--sw-wallpaper-opacity, 0.19) * 0.8)`。壁纸宽度仍只由 CSS 计算，没有宽度滑杆或宽度令牌改动。
 
-壁纸资产当前为 **`assets/silver-wolf-chat.webp`**（JS 加 `?v=2.1.0` 缓存参数，`fetchPriority: low`、`decoding: async`）；皮肤清单中的预览图为 **`preview/dark.webp`**，随包附带的骇入窗口截图是 **`preview/hack-windows.webp`**。`lib/index.js` 的公开资产白名单只服务 webp 壁纸与 png/svg 图标，不服务旧 png 壁纸。
+壁纸资产当前为 **`assets/silver-wolf-chat.webp`**（JS 加 `?v=2.1.1` 缓存参数，`fetchPriority: low`、`decoding: async`）；皮肤清单中的预览图为 **`preview/dark.webp`**，随包附带的骇入窗口截图是 **`preview/hack-windows.webp`**。`lib/index.js` 的公开资产白名单只服务 webp 壁纸与 png/svg 图标，不服务旧 png 壁纸。
 
 ### 8.3 加载态、扫描线与闪烁
 

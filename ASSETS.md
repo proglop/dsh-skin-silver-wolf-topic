@@ -1,6 +1,6 @@
 # 素材来源与权利说明
 
-本文件说明 `dsh-skin-silver-wolf-topic` 2.1.0 的包内美术素材、图标、预览图与代码许可之间的关系。**代码与文档适用 MIT 许可；角色、截图、图像素材权利归原作者，不在 MIT 授权范围内。**
+本文件说明 `dsh-skin-silver-wolf-topic` 2.1.1 的包内美术素材、图标、预览图与代码许可之间的关系。**代码与文档适用 MIT 许可；角色、截图、图像素材权利归原作者，不在 MIT 授权范围内。**
 
 ## 1. 快速结论
 
@@ -8,7 +8,7 @@
 - **随 npm 包发布的视觉素材**：`assets/silver-wolf-chat.webp`、`assets/silver-wolf-badge.png`、`assets/icons/silver-wolf.png`、`assets/hack/` 两枚图标，以及 `preview/` 两张 WebP 预览图。
 - **仅仓库存档、不入包**：旧聊天壁纸 PNG、旧预览 PNG、`assets/original/` 原始存档均不列入 `package.json.files`，也不再由 `skin.json` 声明引用。
 - **公开分发前请先确认素材授权**：公开 GitHub、npm 包或本地安装包仍会分发随包图像与截图；如未取得相应授权，请改用私有分发，或在发布前移除素材并同步更新清单与代码引用。
-- **体积**：2.0.x 的 npm 包约 6.39 MB；2.1.0 将随包大图转为 WebP、把存档移出发布列表后，`npm pack --dry-run` 约 648 KB。
+- **体积**：2.0.x 的 npm 包约 6.39 MB；2.1.x 将随包大图转为 WebP、把存档移出发布列表后，`npm pack --dry-run` 约 648 KB。
 - 银狼（Silver Wolf）角色及其原始官方素材的权利归 **HoYoverse / miHoYo** 及其各自权利人所有。本项目是粉丝制作的外观定制，与 HoYoverse、miHoYo、DeepSeek 官方均无隶属关系，也未获其背书。
 
 ## 2. 随包发布的素材
@@ -27,7 +27,7 @@
 
 | 路径 | 规格 | 用途与画面状态 | 状态 |
 |---|---|---|---|
-| `preview/dark.webp` | 237,252 B，1676×993，WebP | README 与皮肤管理器的界面预览；画面基本符合 2.0.x/2.1.0 默认外观 | 随包发布；截图权利归原作者，不在 MIT 授权范围内 |
+| `preview/dark.webp` | 237,252 B，1676×993，WebP | README 与皮肤管理器的界面预览；画面基本符合 2.0.x/2.1.x 默认外观 | 随包发布；截图权利归原作者，不在 MIT 授权范围内 |
 | `preview/hack-windows.webp` | 193,014 B，1920×1080，WebP | README 与 `screenshots.json` 的银狼骇入窗口预览；画面为 **2.0.x 时期旧截图，内容已过时、待重拍**，当前文件是由旧 PNG 压缩得到的 WebP | 随包发布；截图权利归原作者，不在 MIT 授权范围内 |
 
 `screenshots.json` 是预览路径索引，当前列出 `preview/dark.webp`、`preview/hack-windows.webp`；该索引本身不包含或改变素材授权。

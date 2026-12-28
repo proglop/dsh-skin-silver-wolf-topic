@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Silver Wolf // Pixel Intrusion — dark-only DSH skin (v2.1.0)
+   Silver Wolf // Pixel Intrusion — dark-only DSH skin (v2.1.1)
    Scoped by body[data-dsh-silver-wolf]. No font imports, no external assets.
    Verified against DSH Desktop 0.4.0-rc.1.
    ========================================================================== */
@@ -583,11 +583,12 @@ body[data-dsh-silver-wolf] [data-composer-card]:focus-within::before {
   filter: drop-shadow(0 0 4px rgb(93 121 255 / 55%));
 }
 
-/* The card border is the composer focus indicator; the editor keeps an
-   additional inset cyan underline so keyboard focus stays unmistakable. */
+/* The card border is the composer focus indicator; the editor itself stays
+   free of outlines/underlines in both normal and focused/selected states. */
+body[data-dsh-silver-wolf] [data-composer-card] :is([contenteditable="true"], textarea):focus,
 body[data-dsh-silver-wolf] [data-composer-card] :is([contenteditable="true"], textarea):focus-visible {
   outline: none !important;
-  box-shadow: inset 0 -2px 0 var(--sw-cyan-500) !important;
+  box-shadow: none !important;
 }
 
 body[data-dsh-silver-wolf] [data-composer-card] [contenteditable="true"],
