@@ -5,7 +5,7 @@
   "author": "Silver Wolf skin contributors",
   "tagline": "蓝紫霓虹像素、银狼居中装饰与直角界面",
   "taglineEn": "Blue-violet neon pixels, a centered Silver Wolf ornament and square chrome",
-  "description": "《崩坏：星穹铁道》银狼常态版本的深色像素皮肤。聊天区中央的银狼装饰会随侧栏收展平移；停止按钮、焦点环与活动标记使用低占比粉红。",
+  "description": "《崩坏：星穹铁道》银狼常态版本的深色像素皮肤。聊天区中央的银狼装饰会随侧栏收展平移；支持强调色预设、动效三档、壁纸透明度与位置、骇入窗口开关和工具三态小窗。",
   "tags": [
     "silver-wolf",
     "honkai-star-rail",
@@ -16,26 +16,23 @@
   ],
   "accent": "#435cff",
   "bodyAttr": "data-dsh-silver-wolf",
-  "dshCompatibility": "0.3.0rc4",
+  "dshCompatibility": "0.4.0rc1",
   "package": "dsh-skin-silver-wolf-topic",
   "wiring": {
     "id": "ui-skin-silver-wolf",
     "bundleWired": false
   },
   "preview": {
-    "dark": "preview/dark.png"
+    "dark": "preview/dark.webp"
   },
   "appearance": "dark",
   "modes": [
-    "dark",
-    "light"
+    "dark"
   ],
   "order": 20,
   "assets": {
-    "wallpaper": "assets/silver-wolf-chat.png",
+    "wallpaper": "assets/silver-wolf-chat.webp",
     "badge": "assets/silver-wolf-badge.png",
-    "pluginIcon": "assets/icons/silver-wolf.png",
-    "originalScene": "assets/original/silver-wolf-scene-original.png",
-    "originalBadge": "assets/original/silver-wolf-badge-original.png"
+    "pluginIcon": "assets/icons/silver-wolf.png"
   }
 }

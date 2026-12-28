@@ -1,13 +1,13 @@
 /* ==========================================================================
-   Silver Wolf // Pixel Intrusion — dark-only DSH skin
-   Scoped by body[data-dsh-silver-wolf]. No font imports, no layout metrics,
-   no token changes that alter the chat content width or text size.
+   Silver Wolf // Pixel Intrusion — dark-only DSH skin (v2.1.0)
+   Scoped by body[data-dsh-silver-wolf]. No font imports, no external assets.
+   Verified against DSH Desktop 0.4.0-rc.1.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Color layers. LV999 can replace these aliases without touching selectors.
-   Base = blue-violet black; primary = Silver Wolf hair-tip blue;
-   accent = cyan neon; secondary = hot pink; all panels are solid.
+   1. Color layers. Base = blue-violet black; primary = Silver Wolf hair-tip
+   blue; accent = cyan neon; secondary = hot pink. All panels are solid.
+   data-sw-accent="matrix" / "crimson" only shift the accents.
    -------------------------------------------------------------------------- */
 body[data-dsh-silver-wolf] {
   --sw-base-950: #060812;
@@ -23,7 +23,7 @@ body[data-dsh-silver-wolf] {
   --sw-text-100: #bfcaf5;
   --sw-text-200: #9aaad7;
   --sw-text-300: #92a1c9;
-  --sw-text-400: #6f7b9c;
+  --sw-text-400: #7e8cb0;
   --sw-blue-900: #1b2670;
   --sw-blue-800: #2636a8;
   --sw-blue-700: #3248d6;
@@ -35,10 +35,25 @@ body[data-dsh-silver-wolf] {
   --sw-pink-500: #ff4f86;
   --sw-glow-blue: rgb(93 121 255 / 48%);
   --sw-glow-cyan: rgb(98 230 255 / 42%);
-  --sw-composer-border: #465a8c;
+  --sw-composer-border: #52689e;
   --sw-wallpaper-opacity: 0.19;
 
-  /* LV999 light palette can rebind only these aliases. */
+  /* Hack window palette (kept in variables so accents can retint it). */
+  --sw-hack-head-a: #3a2a6b;
+  --sw-hack-head-b: #2a2f66;
+  --sw-hack-head-c: #16204a;
+  --sw-hack-win-head-a: #2d2a63;
+  --sw-hack-win-head-b: #1a2350;
+  --sw-hack-runner-a: #3f7dff;
+  --sw-hack-runner-b: #9a6bff;
+  --sw-hack-runner-c: #ff6fae;
+  --sw-hack-success: #53e7bd;
+  --sw-hack-error-head: #4a1424;
+  --sw-hack-tag-command: #ff9ec6;
+  --sw-hack-tag-tool: #9ec1ff;
+  --sw-hack-tag-plugin: #b98bff;
+
+  /* Theme aliases: accents are rebound below; canvas/panel aliases stay. */
   --sw-theme-canvas: var(--sw-base-900);
   --sw-theme-panel: var(--sw-panel-900);
   --sw-theme-raised: var(--sw-panel-850);
@@ -51,12 +66,64 @@ body[data-dsh-silver-wolf] {
   background-color: var(--sw-theme-canvas);
 }
 
+/* 骇客绿：终端绿主色 + 薄荷青强调；粉红仍只留给停止/活动标记。 */
+body[data-dsh-silver-wolf][data-sw-accent="matrix"] {
+  --sw-blue-900: #072a25;
+  --sw-blue-800: #0b443a;
+  --sw-blue-700: #0f6b57;
+  --sw-blue-600: #109c74;
+  --sw-blue-500: #1fd69a;
+  --sw-blue-400: #7bf3c9;
+  --sw-cyan-500: #7dffd9;
+  --sw-cyan-400: #c4ffef;
+  --sw-glow-blue: rgb(31 214 154 / 45%);
+  --sw-glow-cyan: rgb(125 255 217 / 40%);
+  --sw-composer-border: #2f7a63;
+  --sw-hack-head-a: #0f3f37;
+  --sw-hack-head-b: #0f3330;
+  --sw-hack-head-c: #0b2624;
+  --sw-hack-win-head-a: #0e4038;
+  --sw-hack-win-head-b: #0a2d2b;
+  --sw-hack-runner-a: #18c48c;
+  --sw-hack-runner-b: #57f0bf;
+  --sw-hack-runner-c: #b6ffe6;
+  --sw-hack-success: #6ef0b6;
+  --sw-hack-tag-command: #ffd08a;
+  --sw-hack-tag-tool: #a8f0da;
+  --sw-hack-tag-plugin: #7dffd9;
+}
+
+/* 绯红警报：绯红主色 + 琥珀强调。 */
+body[data-dsh-silver-wolf][data-sw-accent="crimson"] {
+  --sw-blue-900: #3a0d1c;
+  --sw-blue-800: #57142a;
+  --sw-blue-700: #7f1c3c;
+  --sw-blue-600: #c0234f;
+  --sw-blue-500: #ff3b6b;
+  --sw-blue-400: #ff97ad;
+  --sw-cyan-500: #ffcf66;
+  --sw-cyan-400: #ffe6ad;
+  --sw-glow-blue: rgb(255 59 107 / 40%);
+  --sw-glow-cyan: rgb(255 207 102 / 36%);
+  --sw-composer-border: #8a3149;
+  --sw-hack-head-a: #4a1226;
+  --sw-hack-head-b: #3a1020;
+  --sw-hack-head-c: #260a13;
+  --sw-hack-win-head-a: #45121f;
+  --sw-hack-win-head-b: #2b0c15;
+  --sw-hack-runner-a: #ff3b6b;
+  --sw-hack-runner-b: #ff9b5e;
+  --sw-hack-runner-c: #ffd166;
+  --sw-hack-success: #ffd166;
+  --sw-hack-error-head: #5a1020;
+  --sw-hack-tag-command: #ffd166;
+  --sw-hack-tag-tool: #ffa7b8;
+  --sw-hack-tag-plugin: #ffe6ad;
+}
+
 html body[data-dsh-silver-wolf] {
   /* DSH semantic tokens. Colors only; no font, width, or spacing tokens.
-     Applied at the document level so DSH 0.2.2's separate Settings window
-     (which portals its panel to document.body) inherits the skin palette.
-     html+body raises specificity above DSH's body[data-ds-dark-theme] block
-     so the skin palette wins regardless of stylesheet load order (0.3.0). */
+     Applied at document level so portals and dialogs inherit the palette. */
   --dsw-radius-xs: 0px;
   --dsw-radius-sm: 0px;
   --dsw-radius-md: 0px;
@@ -69,9 +136,8 @@ html body[data-dsh-silver-wolf] {
   --dsw-alias-bg-layer-1: var(--sw-panel-900);
   --dsw-alias-bg-layer-2: var(--sw-panel-850);
   --dsw-alias-bg-layer-3: var(--sw-panel-800);
-  --dsw-alias-bg-overlay: var(--sw-panel-850);
-  --dsw-alias-bg-module-platform: var(--sw-panel-850);
   --dsw-alias-bg-overlay: var(--sw-panel-900);
+  --dsw-alias-bg-module-platform: var(--sw-panel-850);
   --dsw-alias-bg-skeleton: #182039;
   --dsw-alias-bg-multi-select: #172141;
   --dsw-alias-bg-mask-1: rgb(2 4 10 / 76%);
@@ -102,8 +168,8 @@ html body[data-dsh-silver-wolf] {
   --dsw-alias-label-primary-inverted: #0a0e19;
   --dsw-alias-label-secondary: var(--sw-text-200);
   --dsw-alias-label-tertiary: var(--sw-text-300);
-  --dsw-alias-label-caption: #8792b1;
-  --dsw-alias-label-dimmed: #687392;
+  --dsw-alias-label-caption: #8b97b6;
+  --dsw-alias-label-dimmed: #7c88a8;
   --dsw-alias-label-deep-diving: var(--sw-cyan-500);
   --dsw-alias-label-deep-diving-shimmer: var(--sw-cyan-400);
 
@@ -142,7 +208,7 @@ html body[data-dsh-silver-wolf] {
   --dsw-alias-markdown-code-block-banner: #0d1425;
   --dsw-alias-markdown-code-segment-selected: #1a2750;
   --dsw-alias-markdown-code-segment-unselected: #0d1425;
-  --dsw-alias-markdown-placeholder: #6f7b9c;
+  --dsw-alias-markdown-placeholder: var(--sw-text-400);
 
   --dsw-alias-interactive-bg-hover: #16203a;
   --dsw-alias-interactive-bg-hover-solid: #18223e;
@@ -170,7 +236,7 @@ html body[data-dsh-silver-wolf] {
   --dsw-alias-scrollbar-hover-l2: #425486;
 
   --dsw-focus-ring-color: var(--sw-blue-500);
-  --dsw-focus-ring-width: 1px;
+  --dsw-focus-ring-width: 1.5px;
   --dsw-menu-backdrop-filter: none;
   --dsw-mask-blur: none;
   --dsw-elevation-stroke: 1px solid var(--sw-line-700);
@@ -181,7 +247,7 @@ html body[data-dsh-silver-wolf] {
   --dsw-shadow-lv2: 5px 5px 0 rgb(0 0 0 / 44%);
   --dsw-shadow-lv3: 7px 7px 0 rgb(0 0 0 / 50%);
 
-  /* DSH 0.3.0 semantic tokens (document preview, cards, hovercards, diffs). */
+  /* DSH 0.3+/0.4 semantic tokens (document preview, cards, hovercards, diffs). */
   --dsw-alias-bg-document-preview: var(--sw-base-950);
   --dsw-alias-bg-document-selection: #1b2b52;
   --dsw-alias-label-document-preview: var(--sw-text-200);
@@ -227,19 +293,18 @@ html body[data-dsh-silver-wolf] {
    dark appearance. No light-only token overrides. */
 
 /* --------------------------------------------------------------------------
-   2. Global shape language + canvas. The wildcard is the safety net for
-   hard-coded 50% / 999px / corner-shape:round declarations in DSH.
+   2. Global shape language + canvas. Radius tokens + the wildcard safety net
+   square hard-coded 50% / 999px declarations in DSH. corner-shape is driven
+   by --dsw-corner-shape only (no per-element !important rule).
    -------------------------------------------------------------------------- */
 body[data-dsh-silver-wolf] *,
 body[data-dsh-silver-wolf] *::before,
 body[data-dsh-silver-wolf] *::after {
   border-radius: 0 !important;
-  corner-shape: square !important;
 }
 
 /* Paint the ambient pixel grid on the stable body canvas, not on the frame
-   whose grid-template-columns animates when the rail collapses. This keeps
-   the collapse from repainting a full-window 4px pattern every frame. */
+   whose grid-template-columns animates when the rail collapses. */
 body[data-dsh-silver-wolf] {
   color: var(--sw-text-100);
   color-scheme: dark;
@@ -257,25 +322,25 @@ body[data-dsh-silver-wolf] #root {
   background: transparent !important;
 }
 
-body[data-dsh-silver-wolf] :is(.BynINW_frame, .mP3x-q_frame) {
+body[data-dsh-silver-wolf] .mP3x-q_frame {
   background: transparent !important;
 }
 
-body[data-dsh-silver-wolf] :is(.BynINW_centerCol, .mP3x-q_centerCol) {
+body[data-dsh-silver-wolf] .mP3x-q_centerCol {
   background: transparent !important;
 }
 
-body[data-dsh-silver-wolf] :is(.BynINW_sidebarCol, .mP3x-q_sidebarCol) {
+body[data-dsh-silver-wolf] .mP3x-q_sidebarCol {
   background-color: var(--sw-base-950) !important;
   border-right: 1px solid var(--sw-line-700) !important;
 }
 
-body[data-dsh-silver-wolf] :is(.Dc7zOa_root, .an3WzG_root),
-body[data-dsh-silver-wolf] :is(.Dc7zOa_header, .an3WzG_header) {
+body[data-dsh-silver-wolf] .an3WzG_root,
+body[data-dsh-silver-wolf] .an3WzG_header {
   background: transparent !important;
 }
 
-body[data-dsh-silver-wolf] :is(.Dc7zOa_header, .an3WzG_header) {
+body[data-dsh-silver-wolf] .an3WzG_header {
   border-bottom: 1px solid var(--sw-line-700) !important;
 }
 
@@ -283,14 +348,9 @@ body[data-dsh-silver-wolf] [data-conversation-content] {
   isolation: isolate;
 }
 
-/* Local fix (user-applied): the original solid seat gradient
-     background: linear-gradient(180deg, transparent 0, var(--sw-base-900) 40px);
-   painted an opaque base-900 rectangle over the centered wallpaper, which read
-   as a big black box behind/around the composer. The seat now stays
-   transparent so the wallpaper is continuous; the composer card paints its own
-   opaque surface ([data-composer-card]::after), so input text stays readable.
-   Re-apply this rule after updating the skin package. */
-body[data-dsh-silver-wolf] :is(.Dc7zOa_composerSeat, .an3WzG_composerSeat) {
+/* The composer seat stays transparent so the centered wallpaper stays
+   continuous; the composer card paints its own opaque surface. */
+body[data-dsh-silver-wolf] .an3WzG_composerSeat {
   background: none !important;
 }
 
@@ -299,13 +359,13 @@ body[data-dsh-silver-wolf] ::selection {
   color: var(--sw-text-100);
 }
 
-/* Fine pixel grid on solid raised surfaces, not a large retro mosaic. */
-body[data-dsh-silver-wolf] :is(._2H3hWW_root, .wtg9ga_root) {
+/* Fine pixel grid on solid raised surfaces (sidebar rail). */
+body[data-dsh-silver-wolf] .wtg9ga_root {
   background-color: var(--sw-base-950) !important;
   background-image:
     radial-gradient(circle at 1px 1px, rgb(98 230 255 / 8%) 1px, transparent 1.2px),
     linear-gradient(180deg, rgb(67 92 255 / 8%), transparent 34%);
-  background-size: 5px 5px, auto;
+  background-size: 4px 4px, auto;
   border-right: 1px solid var(--sw-line-700);
 }
 
@@ -318,8 +378,7 @@ body[data-dsh-silver-wolf] :is(
   [role="menu"],
   [role="listbox"],
   [data-menu-material],
-  [data-radix-popper-content-wrapper] > *,
-  .wCInkW_panel
+  .AnXs9G_panel
 ) {
   background-color: var(--sw-panel-900) !important;
   background-image:
@@ -334,8 +393,7 @@ body[data-dsh-silver-wolf] :is(
   -webkit-backdrop-filter: none !important;
 }
 
-body[data-dsh-silver-wolf] .wCInkW_panel,
-body[data-dsh-silver-wolf] [data-slot="sidebar.settings"] [role="dialog"] {
+body[data-dsh-silver-wolf] :is([data-slot="sidebar.settings"] [role="dialog"], .AnXs9G_panel) {
   clip-path: polygon(
     0 0,
     calc(100% - 18px) 0,
@@ -346,23 +404,18 @@ body[data-dsh-silver-wolf] [data-slot="sidebar.settings"] [role="dialog"] {
   );
 }
 
-/* Light appearance uses the same dark chrome; the old off-white dialog
-   overrides were removed. */
-
 body[data-dsh-silver-wolf] :is(
   [role="dialog"],
   [role="alertdialog"],
   [role="menu"],
   [role="listbox"],
-  [data-menu-material],
-  [data-radix-popper-content-wrapper] > *
+  [data-menu-material]
 )::backdrop {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-body[data-dsh-silver-wolf] [role="tooltip"],
-body[data-dsh-silver-wolf] [class*="bubble"][role="tooltip"] {
+body[data-dsh-silver-wolf] [role="tooltip"] {
   background: #050811 !important;
   color: var(--sw-text-100) !important;
   border: 1px solid var(--sw-blue-800) !important;
@@ -381,7 +434,8 @@ body[data-dsh-silver-wolf] :is(hr, [role="separator"]) {
 }
 
 /* --------------------------------------------------------------------------
-   4. Text, links, focus. Pink is limited to focus rings and active markers.
+   4. Text, links, focus. Focus rings are brand blue; pink is reserved for
+   stop, active markers and selected-tab underline.
    -------------------------------------------------------------------------- */
 body[data-dsh-silver-wolf] a {
   color: var(--sw-cyan-500);
@@ -405,14 +459,13 @@ body[data-dsh-silver-wolf] :is(
   [role="option"],
   [role="tab"]
 ):focus-visible {
-  outline: 1px solid var(--sw-blue-500) !important;
+  outline: 1.5px solid var(--sw-blue-500) !important;
   outline-offset: 1px !important;
   box-shadow: none !important;
 }
 
-/* The file/document preview pane and its reading surfaces: never paint a focus
-   frame around the whole content area. Only the tab strip and the toolbar
-   buttons keep a focus ring. */
+/* Focusable reading containers keep an inset ring instead of losing all
+   focus feedback; this avoids painting a frame around the entire content. */
 body[data-dsh-silver-wolf] :is(
   [role="tabpanel"],
   [data-document-preview],
@@ -420,19 +473,20 @@ body[data-dsh-silver-wolf] :is(
   [data-textpreview-plain],
   [data-textpreview-page],
   [data-textpreview-state],
+  [data-code-viewer],
   [data-code-preview]
 ):focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
+  outline: 1.5px solid var(--sw-blue-500) !important;
+  outline-offset: -1.5px !important;
+  box-shadow: inset 0 0 0 1.5px var(--sw-blue-500) !important;
 }
 
 body[data-dsh-silver-wolf] [class*="tabActive"]::after {
   background: var(--sw-pink-500) !important;
 }
 
-/* File / document tab strip (top of the sidebar preview pane): every tab gets
-   a visible 1px border, and the selected tab is brighter (lighter fill, blue
-   accent border and underline). */
+/* File / document tab strip: 1px borders everywhere; selected tab uses a
+   brighter fill and blue border. */
 body[data-dsh-silver-wolf] [role="tablist"] {
   background: var(--sw-base-950) !important;
   border-bottom: 1px solid var(--sw-line-700) !important;
@@ -454,8 +508,6 @@ body[data-dsh-silver-wolf] [role="tab"][aria-selected="true"] {
   border-color: var(--sw-blue-500) !important;
   background: var(--sw-panel-800) !important;
   color: var(--sw-text-100) !important;
-  /* Keep all four edges at the same 1px thickness; the selected tab is
-     distinguished by colour and fill only, with no thicker bottom underline. */
   box-shadow: none !important;
 }
 
@@ -483,9 +535,7 @@ body[data-dsh-silver-wolf] [data-composer-card] {
 }
 
 /* The composer is drawn as two stacked clipped layers:
-   ::before = the 1px border surface, ::after = the inset grid fill.
-   Both follow the asymmetric cuts, so the focus ring wraps the cut edges
-   instead of drawing a rectangle around the card. */
+   ::before = border surface, ::after = inset grid fill. */
 body[data-dsh-silver-wolf] [data-composer-card]::before {
   content: "";
   position: absolute;
@@ -528,18 +578,16 @@ body[data-dsh-silver-wolf] [data-composer-card]::after {
   );
 }
 
-/* Local change: the composer's focus accent uses the palette blue instead of
-   the theme's pink, so a selected input box no longer turns red. */
 body[data-dsh-silver-wolf] [data-composer-card]:focus-within::before {
   background: var(--sw-blue-500);
-  filter: drop-shadow(0 0 4px rgb(93 121 255 / 45%));
+  filter: drop-shadow(0 0 4px rgb(93 121 255 / 55%));
 }
 
-/* The card border above is the composer's focus indicator, so the editor's own
-   pink focus-visible ring is dropped instead of becoming a second outline. */
+/* The card border is the composer focus indicator; the editor keeps an
+   additional inset cyan underline so keyboard focus stays unmistakable. */
 body[data-dsh-silver-wolf] [data-composer-card] :is([contenteditable="true"], textarea):focus-visible {
   outline: none !important;
-  box-shadow: none !important;
+  box-shadow: inset 0 -2px 0 var(--sw-cyan-500) !important;
 }
 
 body[data-dsh-silver-wolf] [data-composer-card] [contenteditable="true"],
@@ -554,7 +602,7 @@ body[data-dsh-silver-wolf] [data-composer-card] textarea {
 body[data-dsh-silver-wolf] :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea, select) {
   background-color: var(--sw-input-900) !important;
   color: var(--sw-text-100) !important;
-  border: 1px solid var(--sw-line-700) !important;
+  border: 1px solid var(--sw-line-500) !important;
   box-shadow: inset 2px 2px 0 rgb(0 0 0 / 22%) !important;
 }
 
@@ -564,23 +612,35 @@ body[data-dsh-silver-wolf] :is(input, textarea)::placeholder {
 
 body[data-dsh-silver-wolf] :is(input, textarea, select):focus {
   border-color: var(--sw-blue-500) !important;
-  box-shadow: 0 0 0 1px rgb(93 121 255 / 30%) !important;
+  box-shadow: 0 0 0 1px rgb(93 121 255 / 35%) !important;
 }
 
-/* The skin's own 300ms rail easing. DSH's frame transition is conditional on
-   data-animating; applying it here also covers synthetic toggles and avoids
-   the rail snapping in one frame. Dragging still opts out. */
+/* Skin's own rail easing; DSH's frame transition is conditional on
+   data-animating. Dragging still opts out. */
 @media (prefers-reduced-motion: no-preference) {
-  body[data-dsh-silver-wolf] :is(.BynINW_frame, .mP3x-q_frame) {
+  body[data-dsh-silver-wolf] .mP3x-q_frame {
     transition: grid-template-columns 280ms cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
 
-  body[data-dsh-silver-wolf] :is(.BynINW_frame, .mP3x-q_frame)[data-dragging] {
+  body[data-dsh-silver-wolf] .mP3x-q_frame[data-dragging] {
     transition: none !important;
   }
 }
 
-body[data-dsh-silver-wolf] :is(button[aria-label="发送消息"], button[aria-label="排队发送"], button[aria-label="插话发送"], button[aria-label="Send message"], button[aria-label="Queue message"], button[aria-label="Steer message"]) {
+/* Send / queue / steer / stop buttons in the 0.4.0 InputBar share the
+   hashed `_primary` class from InputBar.module.css; :has(svg > rect) marks
+   the stop variant. aria-label fallbacks keep zh/en hosts covered. */
+body[data-dsh-silver-wolf] :is(
+  [data-composer-card] button[class*="GRgSLq_primary"],
+  button[aria-label="发送消息"],
+  button[aria-label="排队发送"],
+  button[aria-label="插话发送"],
+  button[aria-label="Send message"],
+  button[aria-label="Queue message"],
+  button[aria-label="Steer message"],
+  button[aria-label="停止生成"],
+  button[aria-label="Stop generating"]
+) {
   box-sizing: border-box !important;
   width: 34px !important;
   height: 34px !important;
@@ -597,45 +657,87 @@ body[data-dsh-silver-wolf] :is(button[aria-label="发送消息"], button[aria-la
   opacity: 1 !important;
 }
 
-body[data-dsh-silver-wolf] :is(button[aria-label="发送消息"], button[aria-label="排队发送"], button[aria-label="插话发送"], button[aria-label="Send message"], button[aria-label="Queue message"], button[aria-label="Steer message"]):hover:not(:disabled) {
+body[data-dsh-silver-wolf] :is(
+  [data-composer-card] button[class*="GRgSLq_primary"],
+  button[aria-label="发送消息"],
+  button[aria-label="排队发送"],
+  button[aria-label="插话发送"],
+  button[aria-label="Send message"],
+  button[aria-label="Queue message"],
+  button[aria-label="Steer message"]
+):hover:not(:disabled) {
   background: var(--sw-blue-500) !important;
 }
 
-body[data-dsh-silver-wolf] :is(button[aria-label="发送消息"], button[aria-label="排队发送"], button[aria-label="插话发送"], button[aria-label="Send message"], button[aria-label="Queue message"], button[aria-label="Steer message"]):disabled {
-  background: #141821 !important;
-  color: #4e5669 !important;
+body[data-dsh-silver-wolf] :is(
+  [data-composer-card] button[class*="GRgSLq_primary"],
+  button[aria-label="发送消息"],
+  button[aria-label="排队发送"],
+  button[aria-label="插话发送"],
+  button[aria-label="Send message"],
+  button[aria-label="Queue message"],
+  button[aria-label="Steer message"]
+):disabled {
+  background: #1a2133 !important;
+  color: #8d9ab8 !important;
   box-shadow:
-    inset 1px 1px 0 rgb(255 255 255 / 5%),
+    inset 1px 1px 0 rgb(255 255 255 / 6%),
     inset -1px -1px 0 rgb(0 0 0 / 46%) !important;
 }
 
-body[data-dsh-silver-wolf] :is(button[aria-label="发送消息"], button[aria-label="排队发送"], button[aria-label="插话发送"], button[aria-label="Send message"], button[aria-label="Queue message"], button[aria-label="Steer message"]):disabled svg {
-  opacity: 0.3 !important;
+body[data-dsh-silver-wolf] :is(
+  [data-composer-card] button[class*="GRgSLq_primary"],
+  button[aria-label="发送消息"],
+  button[aria-label="排队发送"],
+  button[aria-label="插话发送"],
+  button[aria-label="Send message"],
+  button[aria-label="Queue message"],
+  button[aria-label="Steer message"]
+):disabled svg {
+  opacity: 0.45 !important;
 }
 
-body[data-dsh-silver-wolf] :is(button[aria-label="停止生成"], button[aria-label="Stop generating"]) {
-  box-sizing: border-box !important;
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
+body[data-dsh-silver-wolf] :is(
+  [data-composer-card] button[class*="GRgSLq_primary"]:has(svg > rect),
+  button[aria-label="停止生成"],
+  button[aria-label="Stop generating"]
+) {
   background: var(--sw-pink-500) !important;
   color: #fff6f9 !important;
   box-shadow:
     inset 1px 1px 0 rgb(255 255 255 / 28%),
     inset -1px -1px 0 rgb(0 0 0 / 32%) !important;
-  clip-path: polygon(0 3px, 3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%);
-  opacity: 1 !important;
 }
 
-body[data-dsh-silver-wolf] :is(button[aria-label="停止生成"], button[aria-label="Stop generating"]) svg rect {
+body[data-dsh-silver-wolf] :is(
+  [data-composer-card] button[class*="GRgSLq_primary"]:has(svg > rect),
+  button[aria-label="停止生成"],
+  button[aria-label="Stop generating"]
+):hover:not(:disabled) {
+  background: #ff6b9b !important;
+}
+
+body[data-dsh-silver-wolf] :is(
+  [data-composer-card] button[class*="GRgSLq_primary"]:has(svg > rect),
+  button[aria-label="停止生成"],
+  button[aria-label="Stop generating"]
+):disabled {
+  background: #2a1b24 !important;
+  color: #9a7a88 !important;
+}
+
+body[data-dsh-silver-wolf] :is(
+  [data-composer-card] button[class*="GRgSLq_primary"]:has(svg > rect),
+  button[aria-label="停止生成"],
+  button[aria-label="Stop generating"]
+) svg rect {
   rx: 0 !important;
   ry: 0 !important;
 }
 
-body[data-dsh-silver-wolf] button[class*="_primary_"] {
+/* Generic DSH button variants (0.4.0 emits _primary / _outline without a
+   trailing underscore). */
+body[data-dsh-silver-wolf] button[class*="_primary"] {
   border-radius: 0 !important;
   border: 1px solid rgb(126 151 255 / 35%) !important;
   background: var(--sw-blue-600) !important;
@@ -645,46 +747,46 @@ body[data-dsh-silver-wolf] button[class*="_primary_"] {
     inset -1px -1px 0 rgb(0 0 0 / 30%) !important;
 }
 
-body[data-dsh-silver-wolf] button[class*="_primary_"]:hover:not(:disabled) {
+body[data-dsh-silver-wolf] button[class*="_primary"]:hover:not(:disabled) {
   background: var(--sw-blue-500) !important;
 }
 
-body[data-dsh-silver-wolf] button[class*="_primary_"]:disabled {
-  background: #141821 !important;
-  color: #4e5669 !important;
-  border-color: #232a3b !important;
+body[data-dsh-silver-wolf] button[class*="_primary"]:disabled {
+  background: #1a2133 !important;
+  color: #8d9ab8 !important;
+  border-color: #2a3349 !important;
   opacity: 1 !important;
 }
 
-body[data-dsh-silver-wolf] button[class*="_outline_"] {
+body[data-dsh-silver-wolf] button[class*="_outline"] {
   border: 1px solid var(--sw-line-600) !important;
   background: transparent !important;
   color: var(--sw-text-200) !important;
   box-shadow: none !important;
 }
 
-body[data-dsh-silver-wolf] button[class*="_outline_"]:hover:not(:disabled) {
+body[data-dsh-silver-wolf] button[class*="_outline"]:hover:not(:disabled) {
   background: var(--sw-panel-800) !important;
   border-color: var(--sw-blue-700) !important;
   color: var(--sw-text-100) !important;
 }
 
-/* Approval / question sheets: allow = send-enabled, reject = send-disabled. */
-body[data-dsh-silver-wolf] [class*="j_8BDW_actionRow"] > button:first-child,
-body[data-dsh-silver-wolf] [data-question-key] button[class*="_outline_"] {
+/* Approval / question sheets: reject = dark ghost, allow = primary fill. */
+body[data-dsh-silver-wolf] [class*="Zf6DNq_actionRow"] > button:first-child,
+body[data-dsh-silver-wolf] [data-question-key] button[class*="_outline"] {
   background: #141821 !important;
   color: var(--sw-text-200) !important;
   border: 1px solid #2a3143 !important;
   box-shadow: inset 1px 1px 0 rgb(255 255 255 / 5%) !important;
 }
 
-body[data-dsh-silver-wolf] [class*="j_8BDW_actionRow"] > button:first-child:hover,
-body[data-dsh-silver-wolf] [data-question-key] button[class*="_outline_"]:hover {
+body[data-dsh-silver-wolf] [class*="Zf6DNq_actionRow"] > button:first-child:hover,
+body[data-dsh-silver-wolf] [data-question-key] button[class*="_outline"]:hover {
   background: #1c2230 !important;
   color: var(--sw-text-100) !important;
 }
 
-body[data-dsh-silver-wolf] [class*="j_8BDW_actionRow"] > button:last-child {
+body[data-dsh-silver-wolf] [class*="Zf6DNq_actionRow"] > button:last-child {
   background: var(--sw-blue-600) !important;
   color: #f8fbff !important;
   border: 1px solid rgb(126 151 255 / 35%) !important;
@@ -720,9 +822,13 @@ body[data-dsh-silver-wolf] [data-chat-flow-kind="tool-call"] [class*="_callRow"]
   background: rgb(9 13 25 / 72%) !important;
 }
 
-body[data-dsh-silver-wolf] .j_8BDW_card,
-body[data-dsh-silver-wolf] .P2izSq_card,
-body[data-dsh-silver-wolf] .mAtvLq_card {
+/* Approval / question / tool cards in 0.4.0. */
+body[data-dsh-silver-wolf] :is(
+  [class*="Zf6DNq_card"],
+  [class*="Nksazq_card"],
+  [class*="wnLwla_card"],
+  [class*="ZG377q_card"]
+) {
   background: var(--sw-panel-900) !important;
   border-color: var(--sw-line-600) !important;
   box-shadow: 5px 5px 0 rgb(0 0 0 / 40%) !important;
@@ -738,7 +844,7 @@ body[data-dsh-silver-wolf] .mAtvLq_card {
 
 body[data-dsh-silver-wolf] :is(
   [class*="_skeleton"],
-  [class*="_skeleton"] *
+  [class*="_skeleton"] > *
 ) {
   background-color: #11182a !important;
   background-image:
@@ -754,10 +860,8 @@ body[data-dsh-silver-wolf] :is([class*="spinner"], [class*="Spinner"], [class*="
 }
 
 /* --------------------------------------------------------------------------
-   7. Silver Wolf motifs: VIP-shaped badge immediately to the right of
-   "deepseek HARNESS", plus a restrained square avatar frame. The avatar does
-   not get ears or horns. The badge is absolutely positioned so it cannot push
-   the rail toggle or change the brand row's measured width during collapse.
+   7. Silver Wolf motifs: VIP-shaped badge next to the brand name and a
+   restrained square avatar frame with a small wolf-head pin.
    -------------------------------------------------------------------------- */
 body[data-dsh-silver-wolf] [class*="_brandName"] {
   position: relative;
@@ -781,10 +885,10 @@ body[data-dsh-silver-wolf] [class*="_brandName"]::after {
   box-shadow: inset 0 0 0 1px rgb(98 230 255 / 8%), 0 0 7px rgb(98 230 255 / 16%);
   clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
   font-family: inherit;
-  font-size: 8px;
-  font-weight: 600;
+  font-size: 9px;
+  font-weight: 700;
   line-height: 16px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   white-space: nowrap;
   text-shadow: 0 0 6px rgb(98 230 255 / 35%);
   pointer-events: none;
@@ -822,13 +926,13 @@ body[data-dsh-silver-wolf] [class*="_avatar"] {
 .sw-wallpaper-frame {
   position: absolute;
   left: 50%;
-  top: 47%;
+  top: var(--sw-wallpaper-top, 47%);
   z-index: -1;
   width: min(96%, 1200px, calc(92vh * 1.074));
   transform: translate(-50%, -50%);
   pointer-events: none;
   user-select: none;
-  opacity: var(--sw-wallpaper-opacity, 0.24);
+  opacity: var(--sw-wallpaper-opacity, 0.19);
   contain: paint;
   backface-visibility: hidden;
   clip-path: polygon(
@@ -859,28 +963,26 @@ body[data-dsh-silver-wolf] [class*="_avatar"] {
   -webkit-user-drag: none;
 }
 
-/* The full-size multiply scanline overlay was removed: blending a
-   ~1200px layer on every paint cost more than it added visually. */
-
 [data-content-phase="hero"] .sw-wallpaper-frame {
-  top: 44%;
-  opacity: 0.34;
+  top: calc(var(--sw-wallpaper-top, 47%) - 3%);
+  opacity: min(0.75, calc(var(--sw-wallpaper-opacity, 0.19) * 1.7));
 }
 
 [data-content-phase="active"] .sw-wallpaper-frame {
-  opacity: var(--sw-wallpaper-opacity, 0.24);
+  opacity: var(--sw-wallpaper-opacity, 0.19);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sw-wallpaper-frame {
+  body[data-dsh-silver-wolf][data-sw-motion="full"] .sw-wallpaper-frame {
     transition: opacity 240ms linear;
   }
 }
 
 /* --------------------------------------------------------------------------
-   9. Pixel scan line on state controls. Send/stop and mode switches only.
+   9. Pixel scan line on the send/stop controls only.
    -------------------------------------------------------------------------- */
 body[data-dsh-silver-wolf] :is(
+  [data-composer-card] button[class*="GRgSLq_primary"],
   button[aria-label="发送消息"],
   button[aria-label="排队发送"],
   button[aria-label="插话发送"],
@@ -888,10 +990,7 @@ body[data-dsh-silver-wolf] :is(
   button[aria-label="Queue message"],
   button[aria-label="Steer message"],
   button[aria-label="停止生成"],
-  button[aria-label="Stop generating"],
-  [data-slot="conversation.input.left"] button,
-  [data-slot="conversation.input.permission"] button,
-  [data-slot="conversation.input.plan"] button
+  button[aria-label="Stop generating"]
 ) {
   position: relative;
   overflow: hidden;
@@ -899,6 +998,7 @@ body[data-dsh-silver-wolf] :is(
 }
 
 body[data-dsh-silver-wolf] :is(
+  [data-composer-card] button[class*="GRgSLq_primary"],
   button[aria-label="发送消息"],
   button[aria-label="排队发送"],
   button[aria-label="插话发送"],
@@ -906,10 +1006,7 @@ body[data-dsh-silver-wolf] :is(
   button[aria-label="Queue message"],
   button[aria-label="Steer message"],
   button[aria-label="停止生成"],
-  button[aria-label="Stop generating"],
-  [data-slot="conversation.input.left"] button,
-  [data-slot="conversation.input.permission"] button,
-  [data-slot="conversation.input.plan"] button
+  button[aria-label="Stop generating"]
 )::after {
   content: "";
   position: absolute;
@@ -920,12 +1017,12 @@ body[data-dsh-silver-wolf] :is(
     repeating-linear-gradient(90deg, transparent 0 2px, rgb(98 230 255 / 20%) 2px 3px),
     linear-gradient(90deg, transparent 0 35%, rgb(98 230 255 / 0%) 42%, rgb(98 230 255 / 58%) 50%, rgb(98 230 255 / 0%) 58%, transparent 100%);
   transform: translateX(-130%);
-  mix-blend-mode: screen;
   animation: sw-scan 7.5s linear infinite;
   animation-delay: var(--sw-scan-delay, 0s);
 }
 
 body[data-dsh-silver-wolf] :is(
+  [data-composer-card] button[class*="GRgSLq_primary"],
   button[aria-label="发送消息"],
   button[aria-label="排队发送"],
   button[aria-label="插话发送"],
@@ -933,10 +1030,7 @@ body[data-dsh-silver-wolf] :is(
   button[aria-label="Queue message"],
   button[aria-label="Steer message"],
   button[aria-label="停止生成"],
-  button[aria-label="Stop generating"],
-  [data-slot="conversation.input.left"] button,
-  [data-slot="conversation.input.permission"] button,
-  [data-slot="conversation.input.plan"] button
+  button[aria-label="Stop generating"]
 ) > * {
   position: relative;
   z-index: 1;
@@ -963,29 +1057,27 @@ body[data-dsh-silver-wolf] :is(
 }
 
 /* --------------------------------------------------------------------------
-   10. Scrollbar and selection details.
+   10. Scrollbar. Avoid the standard scrollbar-color property here: Chromium
+   drops ::-webkit-scrollbar* styling for elements that set it.
    -------------------------------------------------------------------------- */
-body[data-dsh-silver-wolf] * {
-  scrollbar-color: var(--sw-line-500) transparent;
-}
-
-body[data-dsh-silver-wolf] *::-webkit-scrollbar-thumb {
+body[data-dsh-silver-wolf] ::-webkit-scrollbar-thumb {
   background: var(--sw-line-500) !important;
   border: 2px solid transparent !important;
   background-clip: content-box !important;
+  border-radius: 0 !important;
+  corner-shape: square !important;
 }
 
-body[data-dsh-silver-wolf] *::-webkit-scrollbar-thumb:hover {
+body[data-dsh-silver-wolf] ::-webkit-scrollbar-thumb:hover {
   background: var(--sw-blue-700) !important;
   background-clip: content-box !important;
 }
 
 /* --------------------------------------------------------------------------
-   11. Reduced motion: no scan line, no flicker, no width transition.
+   11. Reduced motion + explicit motion levels (data-sw-motion).
+   full = everything; lite = static scanline/progress, no flicker; off = static.
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  /* Disable only this skin's motion. Host transitions (including the sidebar
-     rail animation) stay under DSH's own reduced-motion policy. */
   .sw-wallpaper-frame,
   .sw-flicker-css {
     animation: none !important;
@@ -993,19 +1085,85 @@ body[data-dsh-silver-wolf] *::-webkit-scrollbar-thumb:hover {
   }
 
   body[data-dsh-silver-wolf] :is(
+    [data-composer-card] button[class*="GRgSLq_primary"],
     button[aria-label="发送消息"],
+    button[aria-label="排队发送"],
+    button[aria-label="插话发送"],
+    button[aria-label="Send message"],
+    button[aria-label="Queue message"],
+    button[aria-label="Steer message"],
     button[aria-label="停止生成"],
-    [data-slot="conversation.input.left"] button,
-    [data-slot="conversation.input.permission"] button,
-    [data-slot="conversation.input.plan"] button
+    button[aria-label="Stop generating"]
   )::after {
     display: none !important;
   }
+
+  body[data-dsh-silver-wolf] .swh-main::after {
+    animation: none !important;
+    opacity: 0;
+  }
+
+  body[data-dsh-silver-wolf] .swh-main-runner {
+    animation: none !important;
+    transform: translateX(70%);
+  }
+
+  body[data-dsh-silver-wolf] :is(.swh-root, .swh-main, .swh-window) {
+    transition: none !important;
+  }
+
+  body[data-dsh-silver-wolf] .swh-window-status::before {
+    animation: none !important;
+  }
+}
+
+body[data-dsh-silver-wolf][data-sw-motion="lite"] .swh-main::after {
+  display: none;
+}
+
+body[data-dsh-silver-wolf][data-sw-motion="lite"] .swh-main-runner {
+  animation: none !important;
+  transform: translateX(70%);
+}
+
+body[data-dsh-silver-wolf][data-sw-motion="lite"] :is(.sw-wallpaper-frame, .swh-root, .swh-main, .swh-window),
+body[data-dsh-silver-wolf][data-sw-motion="lite"] .swh-window-status::before {
+  transition: none !important;
+  animation: none !important;
+}
+
+body[data-dsh-silver-wolf][data-sw-motion="off"] :is(
+  [data-composer-card] button[class*="GRgSLq_primary"],
+  button[aria-label="发送消息"],
+  button[aria-label="排队发送"],
+  button[aria-label="插话发送"],
+  button[aria-label="Send message"],
+  button[aria-label="Queue message"],
+  button[aria-label="Steer message"],
+  button[aria-label="停止生成"],
+  button[aria-label="Stop generating"]
+)::after {
+  display: none !important;
+}
+
+body[data-dsh-silver-wolf][data-sw-motion="off"] .swh-main::after {
+  display: none;
+}
+
+body[data-dsh-silver-wolf][data-sw-motion="off"] .swh-main-runner {
+  animation: none !important;
+  transform: none;
+  opacity: 0.55;
+}
+
+body[data-dsh-silver-wolf][data-sw-motion="off"] :is(.sw-wallpaper-frame, .swh-root, .swh-main, .swh-window, .sw-flicker-css),
+body[data-dsh-silver-wolf][data-sw-motion="off"] .swh-window-status::before {
+  transition: none !important;
+  animation: none !important;
 }
 
 /* --------------------------------------------------------------------------
-   12. Narrow windows: the brand-row badge would crowd the compact sidebar;
-   keep it hidden below the wide layout. The wallpaper stays inside.
+   12. Narrow windows: hide the brand badge below the wide layout.
    -------------------------------------------------------------------------- */
 @media (width <= 1080px) {
   body[data-dsh-silver-wolf] [class*="_brandName"]::after {
@@ -1016,14 +1174,12 @@ body[data-dsh-silver-wolf] *::-webkit-scrollbar-thumb:hover {
 @media (width <= 720px) {
   .sw-wallpaper-frame {
     width: min(96%, 900px, calc(92vh * 1.074));
-    opacity: calc(var(--sw-wallpaper-opacity, 0.24) * 0.8);
+    opacity: calc(var(--sw-wallpaper-opacity, 0.19) * 0.8);
   }
 }
 
 /* --------------------------------------------------------------------------
-   13. DSH 0.2.2 separate Settings window. Its panel is a body portal, so it
-   cannot inherit tokens scoped to the main frame; the document-level token
-   block above owns the palette. These rules square and ink the panel itself.
+   13. Settings window (AnXs9G_* in 0.4.0) and document preview tokens.
    -------------------------------------------------------------------------- */
 body[data-dsh-silver-wolf] [data-shortcut-modal="settings"] {
   color: var(--sw-text-100);
@@ -1066,14 +1222,11 @@ body[data-dsh-silver-wolf] .AnXs9G_navCell.AnXs9G_active {
 
 body[data-dsh-silver-wolf] .AnXs9G_options :is(input, textarea, select, button, [class*="_card"], [class*="_row"]) {
   border-radius: 0 !important;
-  border-color: var(--sw-line-700);
+  border-color: var(--sw-line-600);
 }
 
 /* --------------------------------------------------------------------------
-   14. External right-side panes. dsh-context and similar plugins choose a
-   light palette from `body:not([data-ds-dark-theme])`; the client keeps the
-   dark attribute present, and these rules are a second line of defence for
-   the context pane's own canvas/card classes.
+   14. External right-side panes (dsh-context).
    -------------------------------------------------------------------------- */
 body[data-dsh-silver-wolf] .lc-root {
   background: var(--sw-base-950) !important;
@@ -1093,43 +1246,17 @@ body[data-dsh-silver-wolf] .lc-title-label {
 }
 
 /* --------------------------------------------------------------------------
-   15. DSH 0.2.2 file / document preview reading surfaces. The scrollport can
-   take focus, and DSH's global :focus-visible then paints a 1px ring around
-   the whole file content. Keep that ring off the reading surface (inputs,
-   selects and buttons keep their own focus ring elsewhere).
-   -------------------------------------------------------------------------- */
-body[data-dsh-silver-wolf] :is(
-  [data-document-preview],
-  [data-textpreview-body],
-  [data-textpreview-plain],
-  [data-textpreview-page],
-  [data-textpreview-state],
-  [data-code-preview]
-),
-body[data-dsh-silver-wolf] :is(
-  [data-document-preview],
-  [data-textpreview-body],
-  [data-textpreview-plain],
-  [data-textpreview-page],
-  [data-textpreview-state],
-  [data-code-preview]
-):focus-visible {
-  outline: none !important;
-}
-
-
-
-/* --------------------------------------------------------------------------
-   16. Silver Wolf hack overlay
-   In-page popup swarm; decorative only, never receives pointer events.
+   15. Silver Wolf hack overlay
+   Decorative layer; root never receives pointer events. Only the big panel
+   and the small-window headers accept drag/close input.
    -------------------------------------------------------------------------- */
 body[data-dsh-silver-wolf] .swh-root {
   position: fixed;
   inset: 0;
   z-index: 45;
   pointer-events: none;
-  font-family: var(--dsw-font-mono, ui-monospace, "Cascadia Mono", Consolas, monospace);
-  color: var(--sw-text-100, #98a1c4);
+  font-family: ui-monospace, "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+  color: var(--sw-text-100, #bfcaf5);
   opacity: 0;
   transition: opacity 260ms linear;
 }
@@ -1140,27 +1267,23 @@ body[data-dsh-silver-wolf] .swh-main,
 body[data-dsh-silver-wolf] .swh-window {
   position: absolute;
   background:
-    repeating-linear-gradient(0deg, rgba(96, 132, 224, 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(96, 132, 224, 0.05) 0 1px, transparent 1px 4px),
     linear-gradient(180deg, #0b1228 0%, #070b17 100%);
-  border: 1px solid var(--sw-line-700, #465a8c);
-  box-shadow: 0 0 0 1px rgba(6, 9, 20, 0.9), 0 18px 46px rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--sw-line-600, #2d395c);
+  box-shadow: 6px 6px 0 rgb(0 0 0 / 55%), inset 0 0 0 1px rgb(93 121 255 / 14%);
   overflow: hidden;
-  pointer-events: auto;
-  cursor: grab;
   user-select: none;
-  touch-action: none;
-}
-body[data-dsh-silver-wolf] .swh-main.is-dragging,
-body[data-dsh-silver-wolf] .swh-window.is-dragging {
-  cursor: grabbing;
 }
 body[data-dsh-silver-wolf] .swh-main {
   left: 50%;
   top: 50%;
   z-index: 1;
-  width: min(520px, 46vw);
+  width: min(520px, calc(100vw - 24px));
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
   /* Park the panel fully below the desktop while no task is running so its
-     invisible hit area (and the logo) can never be grabbed off-screen. */
+     invisible hit area can never be grabbed off-screen. */
   transform: translate(-50%, calc(-50% + 130vh)) scale(0.98);
   clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
   opacity: 0;
@@ -1168,19 +1291,27 @@ body[data-dsh-silver-wolf] .swh-main {
 }
 body[data-dsh-silver-wolf] .swh-root.is-in.is-ready .swh-main {
   opacity: 1;
-  /* Snap straight to the desktop center as soon as work actually starts. */
   transform: translate(-50%, -50%) scale(1);
 }
 body[data-dsh-silver-wolf] .swh-root:not(.is-ready) .swh-main {
   pointer-events: none;
 }
+body[data-dsh-silver-wolf] .swh-main.is-dragging,
+body[data-dsh-silver-wolf] .swh-window.is-dragging {
+  cursor: grabbing;
+}
 body[data-dsh-silver-wolf] .swh-main::after {
   content: "";
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 44px;
   pointer-events: none;
   background: linear-gradient(180deg, transparent 0%, rgba(120, 160, 255, 0.16) 50%, transparent 100%);
-  height: 44px;
+  opacity: 0;
+}
+body[data-dsh-silver-wolf] .swh-root.is-in.is-ready .swh-main::after {
   animation: swh-scan 5.4s linear infinite;
 }
 @keyframes swh-scan {
@@ -1195,19 +1326,19 @@ body[data-dsh-silver-wolf] .swh-main-head {
   justify-content: space-between;
   gap: 12px;
   padding: 7px 14px;
-  background: linear-gradient(90deg, #3a2a6b 0%, #2a2f66 45%, #16204a 100%);
-  border-bottom: 1px solid rgba(190, 170, 255, 0.35);
+  background: linear-gradient(90deg, var(--sw-hack-head-a) 0%, var(--sw-hack-head-b) 45%, var(--sw-hack-head-c) 100%);
+  border-bottom: 1px solid rgb(190 170 255 / 32%);
 }
 body[data-dsh-silver-wolf] .swh-main-title {
   font-size: 13px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   color: #eae6ff;
-  text-shadow: 0 0 10px rgba(150, 120, 255, 0.6);
+  text-shadow: 0 0 6px rgb(150 120 255 / 45%);
 }
 body[data-dsh-silver-wolf] .swh-main-flag {
   font-size: 10px;
-  letter-spacing: 0.28em;
-  color: var(--sw-cyan-300, #7fe3ff);
+  letter-spacing: 0.24em;
+  color: var(--sw-cyan-400, #9af3ff);
 }
 body[data-dsh-silver-wolf] .swh-main-stage {
   display: flex;
@@ -1220,7 +1351,7 @@ body[data-dsh-silver-wolf] .swh-main-logo {
   height: auto;
   flex: none;
   image-rendering: pixelated;
-  filter: drop-shadow(0 0 12px rgba(130, 110, 255, 0.55));
+  filter: drop-shadow(0 0 6px rgb(130 110 255 / 42%));
   pointer-events: none;
   -webkit-user-drag: none;
   user-select: none;
@@ -1234,16 +1365,16 @@ body[data-dsh-silver-wolf] .swh-main-ask {
   color: var(--sw-pink-500, #ff4f86);
   font-size: 11px;
   line-height: 1.5;
-  letter-spacing: 0.06em;
-  text-shadow: 0 0 8px rgba(255, 79, 134, 0.35);
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 6px rgba(255, 79, 134, 0.32);
 }
 body[data-dsh-silver-wolf] .swh-main-ask[hidden] {
   display: none;
 }
 body[data-dsh-silver-wolf] .swh-main-caption {
   font-size: 11px;
-  letter-spacing: 0.3em;
-  color: var(--sw-text-300, #6d779b);
+  letter-spacing: 0.26em;
+  color: var(--sw-text-300, #92a1c9);
 }
 body[data-dsh-silver-wolf] .swh-main-clock {
   font-size: clamp(30px, 3vw, 40px);
@@ -1251,7 +1382,7 @@ body[data-dsh-silver-wolf] .swh-main-clock {
   color: #f2f0ff;
   letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 14px rgba(140, 120, 255, 0.45);
+  text-shadow: 0 0 10px rgba(140, 120, 255, 0.4);
 }
 body[data-dsh-silver-wolf] .swh-main-runner-track {
   position: relative;
@@ -1273,8 +1404,11 @@ body[data-dsh-silver-wolf] .swh-main-runner {
   bottom: 1px;
   left: 0;
   width: 32%;
-  background: linear-gradient(90deg, #3f7dff, #9a6bff 60%, #ff6fae);
-  box-shadow: 0 0 12px rgba(120, 130, 255, 0.7);
+  background: linear-gradient(90deg, var(--sw-hack-runner-a), var(--sw-hack-runner-b) 60%, var(--sw-hack-runner-c));
+  box-shadow: 0 0 8px rgba(120, 130, 255, 0.55);
+  transform: translateX(-100%);
+}
+body[data-dsh-silver-wolf] .swh-root.is-in.is-ready .swh-main-runner {
   animation: swh-runner 2.4s linear infinite;
 }
 @keyframes swh-runner {
@@ -1289,36 +1423,37 @@ body[data-dsh-silver-wolf] .swh-main-activity {
   margin: 0 14px;
   padding: 5px 6px;
   border-top: 1px solid rgba(110, 140, 220, 0.24);
-  font-size: 10px;
-  line-height: 14px;
+  font-size: 11px;
+  line-height: 16px;
   overflow: hidden;
 }
 body[data-dsh-silver-wolf] .swh-act-tag {
   flex: none;
   padding: 1px 7px;
   border: 1px solid currentColor;
-  color: var(--sw-cyan-300, #7fe3ff);
+  color: var(--sw-cyan-400, #9af3ff);
   font-size: 10px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
 }
-body[data-dsh-silver-wolf] .swh-act-tag[data-kind="think"] { color: #7fe3ff; }
-body[data-dsh-silver-wolf] .swh-act-tag[data-kind="command"] { color: #ff9ec6; }
-body[data-dsh-silver-wolf] .swh-act-tag[data-kind="tool"] { color: #9ec1ff; }
-body[data-dsh-silver-wolf] .swh-act-tag[data-kind="plugin"] { color: #b98bff; }
+body[data-dsh-silver-wolf] .swh-act-tag[data-kind="think"] { color: var(--sw-cyan-400, #9af3ff); }
+body[data-dsh-silver-wolf] .swh-act-tag[data-kind="command"] { color: var(--sw-hack-tag-command); }
+body[data-dsh-silver-wolf] .swh-act-tag[data-kind="tool"] { color: var(--sw-hack-tag-tool); }
+body[data-dsh-silver-wolf] .swh-act-tag[data-kind="plugin"] { color: var(--sw-hack-tag-plugin); }
 body[data-dsh-silver-wolf] .swh-act-text {
   flex: 1;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 10px;
-  line-height: 14px;
-  color: var(--sw-text-100, #98a1c4);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--sw-text-100, #bfcaf5);
   opacity: 0.95;
 }
 body[data-dsh-silver-wolf] .swh-window {
-  width: 300px;
+  width: min(300px, 68vw);
   z-index: 2;
+  pointer-events: none;
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
   opacity: 0;
   transform: translateY(6px) scale(0.97);
@@ -1338,11 +1473,14 @@ body[data-dsh-silver-wolf] .swh-window-head {
   justify-content: space-between;
   gap: 10px;
   padding: 5px 10px;
-  background: linear-gradient(90deg, #2d2a63 0%, #1a2350 100%);
+  background: linear-gradient(90deg, var(--sw-hack-win-head-a) 0%, var(--sw-hack-win-head-b) 100%);
   border-bottom: 1px solid rgba(160, 150, 255, 0.3);
   font-size: 11px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   color: #ddd8ff;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
 }
 body[data-dsh-silver-wolf] .swh-window-title {
   flex: 1 1 auto;
@@ -1353,27 +1491,59 @@ body[data-dsh-silver-wolf] .swh-window-title {
 }
 body[data-dsh-silver-wolf] .swh-window-status {
   flex: none;
-  color: #6ee7a0;
-  letter-spacing: 0.08em;
-  text-shadow: 0 0 8px rgba(110, 231, 160, 0.35);
+  color: var(--sw-hack-success);
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 6px rgba(110, 231, 160, 0.28);
+  font-variant-numeric: tabular-nums;
+}
+body[data-dsh-silver-wolf] .swh-window[data-swh-state="running"] .swh-window-status {
+  color: var(--sw-cyan-400, #9af3ff);
+}
+body[data-dsh-silver-wolf] .swh-window[data-swh-state="running"] .swh-window-status::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  background: currentColor;
+  vertical-align: middle;
+  animation: swh-pulse 1.1s steps(2, end) infinite;
+}
+@keyframes swh-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+body[data-dsh-silver-wolf] .swh-window[data-swh-state="error"] {
+  border-color: var(--sw-pink-500, #ff4f86);
+}
+body[data-dsh-silver-wolf] .swh-window[data-swh-state="error"] .swh-window-status {
+  color: var(--sw-pink-500, #ff4f86);
+  text-shadow: 0 0 6px rgba(255, 79, 134, 0.32);
+}
+body[data-dsh-silver-wolf] .swh-window[data-swh-state="error"] .swh-window-head {
+  background: linear-gradient(90deg, var(--sw-hack-error-head) 0%, var(--sw-hack-win-head-b) 100%);
 }
 body[data-dsh-silver-wolf] .swh-window-close {
   flex: none;
-  width: 16px;
-  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: -4px -4px -4px 0;
   padding: 0;
   border: 1px solid rgba(160, 150, 255, 0.45);
   background: transparent;
   color: #cfc8ff;
   font: inherit;
-  font-size: 12px;
-  line-height: 14px;
+  font-size: 14px;
+  line-height: 20px;
   text-align: center;
   cursor: pointer;
 }
 body[data-dsh-silver-wolf] .swh-window-close:hover {
-  border-color: #ff6fae;
-  color: #ff9ec6;
+  border-color: var(--sw-pink-500, #ff4f86);
+  color: var(--sw-pink-500, #ff4f86);
   background: rgba(255, 111, 174, 0.12);
 }
 body[data-dsh-silver-wolf] .swh-window-body {
@@ -1381,6 +1551,7 @@ body[data-dsh-silver-wolf] .swh-window-body {
   align-items: center;
   justify-content: center;
   padding: 14px 12px 16px;
+  pointer-events: none;
 }
 body[data-dsh-silver-wolf] .swh-window-logo {
   width: 56px;
@@ -1392,59 +1563,20 @@ body[data-dsh-silver-wolf] .swh-window-logo {
   -webkit-user-drag: none;
   user-select: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  body[data-dsh-silver-wolf] .swh-main::after {
-    animation: none;
-    opacity: 0;
-  }
-  body[data-dsh-silver-wolf] .swh-main-runner {
-    animation: none;
-  }
-  body[data-dsh-silver-wolf] .swh-main,
-  body[data-dsh-silver-wolf] .swh-window {
-    transition: none;
-  }
-}
 
 /* --------------------------------------------------------------------------
-   16. DSH Desktop 0.3.0-rc.2 / 0.3.0-rc.3 compatibility.
-   0.3.0 split several UI packages and renamed hashes. Old selectors above
-   stay in place for 0.2.x; these additive rules map the new names to the
-   same skin palette and shapes. Tokens above work on every version.
+   16. DSH 0.4.0-rc.1 per-component mappings (document/code preview, plugin
+   manager sticky header).
    -------------------------------------------------------------------------- */
-body[data-dsh-silver-wolf] [class*="Zf6DNq_actionRow"] [class*="Zf6DNq_actions"] > button:first-child {
-  background: #141821 !important;
-  color: var(--sw-text-200) !important;
-  border: 1px solid #2a3143 !important;
-  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 5%) !important;
-}
-body[data-dsh-silver-wolf] [class*="Zf6DNq_actionRow"] [class*="Zf6DNq_actions"] > button:first-child:hover {
-  background: #1c2230 !important;
-  color: var(--sw-text-100) !important;
-}
-body[data-dsh-silver-wolf] [class*="Zf6DNq_actionRow"] [class*="Zf6DNq_actions"] > button:last-child {
-  background: var(--sw-blue-600) !important;
-  color: #f8fbff !important;
-  border: 1px solid rgb(126 151 255 / 35%) !important;
-}
-body[data-dsh-silver-wolf] :is(
-  [class*="Zf6DNq_card"],
-  [class*="Nksazq_card"],
-  [class*="wnLwla_card"],
-  [class*="ZG377q_card"]
-) {
-  background: var(--sw-panel-900) !important;
-  border-color: var(--sw-line-600) !important;
-  box-shadow: 5px 5px 0 rgb(0 0 0 / 40%) !important;
-}
 body[data-dsh-silver-wolf] :is(
   [class*="_3R73eq_page"],
   [class*="_3R73eq_preview"],
-  [class*="NYOO6G_renderer"],
-  [class*="NYOO6G_code"]
+  [data-code-viewer],
+  [data-code-preview]
 ) {
   background-color: transparent !important;
 }
+
 body[data-dsh-silver-wolf] :is(
   [class*="_3R73eq_header"],
   [class*="_3R73eq_path"],
@@ -1453,20 +1585,38 @@ body[data-dsh-silver-wolf] :is(
   color: var(--sw-text-100) !important;
 }
 
-
-/* 0.3.0-rc.3 question composer: auto-reject / countdown status. */
+/* Question composer: auto-reject / countdown status. */
 body[data-dsh-silver-wolf] [class*="wnLwla_waitStatus"] {
   color: var(--sw-text-200) !important;
   font-variant-numeric: tabular-nums;
 }
 
-/* 0.3.0 plugin manager paints an opaque sticky header over the ambient grid.
-   Keep the header opaque for scrolled content but carry the pixel grid with it. */
-body[data-dsh-silver-wolf] .V7pFBG_pageBar[data-natural]::before {
+/* Plugin manager sticky header keeps the opaque scrolled content while
+   carrying the 4px pixel grid. */
+body[data-dsh-silver-wolf] .V7pFBG_pageBar:is([data-plugin-bar], [data-natural])::before {
   background-color: var(--sw-base-900) !important;
   background-image:
     linear-gradient(rgb(98 230 255 / 3.2%) 1px, transparent 1px),
     linear-gradient(90deg, rgb(98 230 255 / 3.2%) 1px, transparent 1px) !important;
   background-size: 4px 4px !important;
   background-attachment: fixed !important;
+}
+
+/* --------------------------------------------------------------------------
+   17. Forced colors: rely on system Highlight/Canvas and drop painted
+   ornament decorations that would mask system colors.
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  body[data-dsh-silver-wolf] :is(.swm-card--active, .swm-official--active) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  body[data-dsh-silver-wolf] :is(.swh-root, .sw-wallpaper-frame) {
+    display: none !important;
+  }
+
+  body[data-dsh-silver-wolf] :is(button, input, select, textarea):focus-visible {
+    outline: 2px solid Highlight !important;
+  }
 }
