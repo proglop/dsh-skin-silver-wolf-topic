@@ -5,7 +5,7 @@
 ## 本文件说明
 
 - **版本号**：`package.json`、`lib/client.js` 顶部 `VERSION` 与 npm tarball 版本保持一致；`skin.json` 的 `dshCompatibility` 单独记录 DSH 兼容基准，不参与 npm semver。
-- **适用范围**：2.0.x 起以 DSH Desktop 0.3.0-rc.2/rc.3/rc.4 为基准继续迭代；1.1.x～1.3.x 记录了从 0.2.2-rc.1 到 0.3.0-rc.2 的适配，以及内置多皮肤管理器、骇入窗口、主题视觉修复等历史。旧版本不逐个实机验证，保留 CSS 哈希、服务路径和 bundle 兼容声明作为回退。
+- **适用范围**：2.1.x 起以 **DSH Desktop 0.4.0-rc.1** 为唯一验证基准；旧版本未再验证，选择器与旧哈希回退已按 0.4.0 清理。1.x～2.0.x 条目记录了从 0.2.2-rc.1 到 0.3.0 系列的适配、内置多皮肤管理器、骇入窗口、主题调校/视觉修复等历史，仅供追溯，不再代表当前已验证范围。
 - **变更分类**：同一版本内通常按“适配/修复/新增/文档”顺序描述；界面哈希与 token 细节见 `SELECTORS.md`，安装、升级、数据清理和发布步骤见 `INSTALL.md`。
 - **未发布状态**：本文件只记录仓库中的版本变化；是否已推送到 GitHub、是否已发布到 npm，以实际仓库/registry 状态为准。维护者发布前请核对 `package.json` 的 `version`、tgz 校验和与 `README.md` 的版本说明。
 
@@ -13,6 +13,7 @@
 
 | 皮肤版本 | 验证的 DSH Desktop 基准 | 主要主题 |
 |---|---|---|
+| 2.1.0 | 0.4.0-rc.1 | 主题调校、工具三态小窗、Host 持久化 active、管理 API 安全/缓存/错误语义、性能与无障碍改进、webp 资产 |
 | 2.0.3 | 0.3.0-rc.4 | 同步兼容声明，补充文档，保留完整包恢复说明 |
 | 2.0.2 | 0.3.0-rc.3 | 审批 `rejectCountdown` / 提问自动拒绝状态样式 |
 | 2.0.1 | 0.3.0-rc.2 | 骇入窗口预览图与文档补充 |
@@ -35,7 +36,51 @@
 | 1.1.3 | 0.2.2-rc.3 | 适配新版哈希、浅色外观统一深色、菜单实色化 |
 | 1.1.2 | 0.2.2-rc.1 | 设置窗口/portal 皮肤化与包文档 |
 | 1.1.0～1.1.1 | 0.2.1-rc.5 | 内置多皮肤管理器、移除旧 `dsh-skin-manager` 依赖、修复 client import |
+## 2.1.0 — 2026-12-28
 
+### 新功能
+
+- **银狼 · 主题调校**（设置 → 皮肤，写入 `dsh.skin-settings.v1` 的 `silver-wolf` 切片，即时生效）：强调色 `accent` = `silver`（银蓝，默认）/ `matrix`（骇客绿）/ `crimson`（绯红警报），默认时移除 body `data-sw-accent`，其余写入 `matrix`/`crimson`；动效 `motion` = `full`（默认）/ `lite`（保留扫描线装饰与静态进度条，停用按钮闪烁与骇入动画）/ `off`（全部静止），写入 body `data-sw-motion`；壁纸 `wallpaperEnabled`（默认 true）、`wallpaperOpacity`（6–60，默认 19，映射 body `--sw-wallpaper-opacity`）、`wallpaperPosition` = `top`/`center`/`bottom`（映射 body `--sw-wallpaper-top`）；骇入窗口 `hackEnabled`（默认 true）、`hackMaxWindows`（1–40，默认 18，滑杆 + 数字框，数字框失焦/Enter 提交、非法或空值恢复上次合法值）；「清空小窗口」按钮派发 `CustomEvent('dsh:silver-wolf-command', { detail: { command: 'hack-clear' } })`。
+- **工具调用三态小窗**：`tool/call` 按 `callId` 弹出 `running`（运行中…）；`tool/result` 按 `message.toolCallId`（回退 `data.callId`/`data.source.callId`）与 `message.isError`/`data.error` 切换为 `done`（已完成√）或 `error`（失败×）；运行中小窗最多同时 3 个，第 4 个到来时最早运行的自动转 `done`；`turn/end` 结算所有 running 为 `done`；无 `callId` 的调用 1.4 秒后自动 `done`；未配对的结果不会让窗口卡死。小窗使用 18 个预设槽位循环，宽度 `min(300px, 68vw)`，按视口像素级 clamp；同时在场上限仍由 `hackMaxWindows` 控制并按先进先出移除。
+- **交互调整**：骇入根层 `.swh-root` 与小窗正文 `pointer-events: none`，装饰层 `aria-hidden="true"`；大窗口整体与小窗标题栏可拖动，点击小窗标题栏在非 running 时关闭；小窗关闭按钮 24×24、`tabindex=-1`；拖动改为 rAF + `translate3d`，开始/结束各读一次布局；大窗口每次进入工作状态重置计时并回到中央，非工作状态移出视口；活动行显示最近事件，思考文本取尾部 60 字符，截断 64 字符；绑定会话时记录最新 `seq`，不再重放历史工具调用。
+- **提问联动**：优先读取 `uiSession:sessionStatus` 的 `pendingInteraction`（`question`/`plan-review`/无 kind），事件兜底；提问时清空并暂停新小窗；回答或会话恢复后自动清除提示。
+- **设置页改进**：加载/错误/空态区分 + 重试按钮；错误 `role=alert`、通知 `role=status`；预览弹窗 Esc 关闭、`aria-modal`/`aria-labelledby`、自动聚焦关闭按钮、图片加载失败回退；预览/使用/卸载按钮带 `aria-label`；数字输入草稿提交；卸载确认 5 秒有效；导入/卸载/切换后刷新列表；卡片缩略图失败回退首字；`active` 由 Host 计算并回写 `localStorage` 缓存。
+- **皮肤管理/安全**：Host 将 `active` 原子持久化到 `<profile>/silver-wolf-manager-state.json`（临时文件 + rename，响应含 `persisted`），`localStorage` 仅作缓存；`/api/skin-manager/list` 返回 `{ managerPackage, managerAvailable, active, skins }`，每条皮肤含 `idConflict`、`error`；`activate` 返回 `{ active, changed, restartRequired, restartReason, persisted }`，支持 `{ active, package }`（`package` 优先，重复 id 未指定 package 返回 409），顺序为先启用目标再禁用其它，失败按相反顺序回滚；`uninstall` 接受 `{ id, package }`，删除失败恢复启用，卸载当前皮肤后持久化 `active='official'`；写操作经 Promise 队列串行化；`import` 校验 `realpath`、目录存在、合法包名、`skin.json` 为对象、`dsh.bundle.patch` 为非空字符串且文件存在、禁止管理器自身；错误码映射中文（含 `operation-error` 的 diagnostic），HTTP 400/403/404/405/409/413/415/503（另有 500/502）语义化；管理路由仅 owner peer，Origin 同源校验含协议与 Host；预览按 `package` 直读、realpath 防逃逸、8 MiB 上限、ETag/304、`private, max-age=60`；资产路由 `?v=` → `public, max-age=31536000, immutable`，未带 `v` → `no-cache`，畸形 URI 400；list 扫描 2 秒缓存、预览 3 秒缓存。
+- **资产格式**：壁纸改为 `assets/silver-wolf-chat.webp`（1160×1080，107 KB）替换 PNG；预览改为 `preview/dark.webp`（1676×993，237 KB）与 `preview/hack-windows.webp`（1920×1080，193 KB）；`package.json.files` 显式列出 webp、徽章、图标与 hack 目录，`assets/original/*` 与旧 PNG 仅留仓库存档，不进 npm 包；`skin.json` 的 `assets` 只保留 `wallpaper`/`badge`/`pluginIcon`，`preview.dark` 指向 webp，`modes` 改为 `["dark"]`。
+
+### 修复
+
+- 修正焦点环为品牌蓝 `--sw-blue-500`（`--dsw-focus-ring-color` 1.5px），粉红仅用于停止按钮、活动标记、选中标签下划线、当前会话条、设置导航高亮与提问提示；可聚焦阅读区保留 inset 蓝环，composer 编辑器聚焦额外显示 inset 青色下划线。
+- 修正壁纸首屏/对话态位置与不透明度公式：默认 0.19，hero 使用 `calc(var(--sw-wallpaper-top) - 3%)` 与 `min(0.75, 0.19 * 1.7)`；滚动条只使用 `::-webkit-scrollbar-thumb`，不再设置会被 Chromium 用来丢弃 webkit 样式的 `scrollbar-color`。
+- 修复小窗卡在 running、无 callId 永不结束、状态/失败样式不更新、拖动/点击误关、图标被原生拖拽、提示文案不显示、历史事件重放等问题；小窗改硬边像素阴影与错误色。
+- 修复头像 pin 只检查一次导致永久漏检、flicker 节点断开后仍被保留、预览图加载失败无回退、卸载确认无过期、导入/卸载/切换后列表不刷新、卸载失败不恢复启用、切换失败中途留下无皮肤状态等问题。
+- 修复旧版“3 个位置槽位”与实际实现不符：明确为 18 个位置槽位 + `hackMaxWindows` 数量上限 + 运行中最多 3 个三条独立规则。
+
+### 性能
+
+- 共享单一 DOM MutationObserver hub（260ms 节流 + `requestIdleCallback` 兜底），替代多个 body 级 observer 与 idle 循环；页面隐藏时跳过扫描。
+- flicker 改为单一调度器、每按钮独立随机 5–60 秒、最多跟踪 300 个按钮、断开节点立即清理；`lite`/`off` 档与 `prefers-reduced-motion` 下不运行。
+- 头像 pin 仅作用于侧栏/设置/对话框作用域，不再永久漏检；Windows caption 样式改为有限重试；壁纸按需挂载，关闭后移除；增量消费事件尾部，不再全量遍历历史。
+- Host 增加 list 扫描 2 秒缓存、预览 3 秒缓存、字节/ETag 缓存与变更后失效；资产带版本参数可长期 immutable 缓存。
+
+### 无障碍
+
+- 设置页加载/错误/空态语义化与重试；错误 `role=alert`、通知 `role=status` + `aria-live=polite`；预览对话框 Esc 关闭、`aria-labelledby`、自动聚焦关闭按钮、加载失败提示 `role=alert`；按钮补 `aria-label`；分段控件使用 `aria-pressed` 与 `aria-describedby`；卸载确认 5 秒时限。
+- 新增 `prefers-reduced-motion: reduce` 完整覆盖与显式 `data-sw-motion` 三档；新增 `@media (forced-colors: active)` 基础支持（系统 Highlight 焦点/选中态，隐藏壁纸与骇入装饰层）。
+
+### 兼容
+
+- 适配 **DSH Desktop 0.4.0-rc.1**：`package.json` 增加 `engines.dsh: "^0.4.0-rc.1"`，`skin.json` 的 `dshCompatibility` 更新为 `0.4.0rc1`、`modes` 仅 `["dark"]`；`exports.inject` 增加 `'uiSession:sessionStatus'`；提问状态优先读取该服务。
+- CSS 选择器按 0.4.0 清理：移除 `BynINW_*`、`Dc7zOa_*`、`_2H3hWW_*`、`j_8BDW_*`、`P2izSq_*`、`mAtvLq_*`、`wCInkW_*`、`NYOO6G_*`、`ET65mq_root`、`RlGAzG_add` 等死哈希；新增 `.AnXs9G_panel`（非对称切角）、`[data-code-viewer]`、`.V7pFBG_pageBar:is([data-plugin-bar], [data-natural])::before`、`GRgSLq_primary` 发送/停止（`:has(svg > rect)`）以及无尾下划线的 `_primary`/`_outline` 选择器；三套强调色覆盖 CSS 变量与骇入层调色。
+- 管理 API 变更（详见 README「管理器 API 与实现边界」与 INSTALL）：owner peer 限制、同源含协议、JSON 对象校验、64 KiB 限制、错误状态码语义化、Host 持久化 `active`、`idConflict`/`error`/`managerAvailable`/`persisted` 字段、`activate`/`uninstall` 支持 `package`。
+
+### 文档
+
+- README、INSTALL、SELECTORS、CHANGELOG、ASSETS 全部按 2.1.0 实现重写/校订；版本基准改为 0.4.0-rc.1，移除过时的 3 槽位、旧 API 字段、旧哈希与死链说明；`screenshots.json` 改为指向 webp 预览；`ASSETS.md` 记录新 webp 尺寸/体积、仓库存档边界、徽章同哈希与 SVG 内嵌 PNG 事实；统一许可口径为“代码与文档 MIT；角色/截图/图像素材权利归原作者，不在 MIT 内”。
+
+### 测试
+
+- 仓库新增 `tests/`（不在 `package.json.files` 白名单内，不随 npm 包发布）：Host 路由/管理 API/安全/持久化/缓存测试与静态契约测试，只依赖 Node 内置模块；运行方式见 `tests/README.md`：在仓库根目录执行 `node --test tests/*.test.mjs`。
 
 ## 2.0.3 — 2026-12-19
 
