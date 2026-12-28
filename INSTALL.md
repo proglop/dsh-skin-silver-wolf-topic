@@ -1,6 +1,6 @@
 # 安装、升级与故障排查指南
 
-本指南面向 **DSH Desktop** 用户，覆盖从零安装银狼皮肤、验证安装、在设置页管理多皮肤与主题调校、升级、回滚和排查常见问题。当前版本为 **2.1.0**，验证基准是 **DSH Desktop 0.4.0-rc.1**（`skin.json` 的 `dshCompatibility` 为 `0.4.0rc1`，`package.json` 的 `engines.dsh` 为 `^0.4.0-rc.1`）；旧版本未再验证，选择器与旧哈希回退已按 0.4.0 清理。
+本指南面向 **DSH Desktop** 用户，覆盖从零安装银狼皮肤、验证安装、在设置页管理多皮肤与主题调校、升级、回滚和排查常见问题。当前版本为 **2.1.1**，验证基准是 **DSH Desktop 0.4.0-rc.1**（`skin.json` 的 `dshCompatibility` 为 `0.4.0rc1`，`package.json` 的 `engines.dsh` 为 `^0.4.0-rc.1`）；旧版本未再验证，选择器与旧哈希回退已按 0.4.0 清理。
 
 > 本包是**单包交付**：视觉皮肤（`ui-skin-silver-wolf`）、内置多皮肤管理器（设置 → 皮肤）和「银狼 · 主题调校」面板都在同一个 `dsh-skin-silver-wolf-topic` 包里。不要另外安装旧的 `dsh-skin-manager`。
 
@@ -51,7 +51,7 @@ GitHub 方式拉取的是仓库默认分支；若包内 `package.json` 的版本
 
 ### 方式 C：本地 `.tgz` 或包目录（开发与离线）
 
-1. 找到仓库 `dist/` 下最新的 `dsh-skin-silver-wolf-topic-<版本>.tgz`（当前为 2.1.0）。
+1. 找到仓库 `dist/` 下最新的 `dsh-skin-silver-wolf-topic-<版本>.tgz`（当前为 2.1.1）。
 2. 打开 DSH 的**安装第三方插件**入口，选择该 `.tgz`；或解包后选择**包含 `package.json` 的目录**。
 3. 安装结束后**完全退出 DSH**再重新打开。
 
@@ -100,13 +100,13 @@ node -p "require(process.env.USERPROFILE + '/.dsh/profiles/desktop/node_modules/
 node -p "require(process.env.USERPROFILE + '/.dsh/profiles/desktop/node_modules/dsh-skin-silver-wolf-topic/skin.json').dshCompatibility"
 ```
 
-预期分别输出当前包版本（2.1.0）和 `0.4.0rc1`。也可以检查客户端版本：
+预期分别输出当前包版本（2.1.1）和 `0.4.0rc1`。也可以检查客户端版本：
 
 ```sh
 node -e "const p=require('fs').readFileSync(process.env.USERPROFILE + '/.dsh/profiles/desktop/node_modules/dsh-skin-silver-wolf-topic/lib/client.js','utf8'); console.log(p.match(/const VERSION = '([^']+)'/)[1])"
 ```
 
-预期输出 `2.1.0`。如果 `package.json` 存在但 `lib/`、`assets/silver-wolf-chat.webp` 或 `preview/*.webp` 缺失，说明安装目录不完整，请按第 6.2 节恢复。`skin.json` 只记录 `dshCompatibility`，不包含版本号；真正的 DSH 版本门槛是 `package.json.engines.dsh`。
+预期输出 `2.1.1`。如果 `package.json` 存在但 `lib/`、`assets/silver-wolf-chat.webp` 或 `preview/*.webp` 缺失，说明安装目录不完整，请按第 6.2 节恢复。`skin.json` 只记录 `dshCompatibility`，不包含版本号；真正的 DSH 版本门槛是 `package.json.engines.dsh`。
 
 ### 3.3 在 DSH 中确认
 
@@ -160,7 +160,7 @@ node -e "const p=require('fs').readFileSync(process.env.USERPROFILE + '/.dsh/pro
 
 1. 在插件管理器安装新版本包（npm、GitHub 或新的 `.tgz`）。
 2. **完全退出 DSH** 再重新打开。
-3. 回到 **设置 → 皮肤** 确认版本号（2.1.0）与效果；`skin.json` 的 `dshCompatibility` 应为 `0.4.0rc1`。
+3. 回到 **设置 → 皮肤** 确认版本号（2.1.1）与效果；`skin.json` 的 `dshCompatibility` 应为 `0.4.0rc1`。
 4. 发布包里 `package.json.version`、`lib/client.js` 的 `VERSION`、`README.md`/`INSTALL.md`/`SELECTORS.md` 当前版本与 `CHANGELOG.md` 顶部条目应一致；如果界面显示的版本与实际不一致，检查 profile 是否加载了旧目录或旧缓存。
 
 ### 6.2 升级后皮肤失效、目录缺文件（pnpm EPERM）
@@ -183,7 +183,7 @@ node -e "const p=require('fs').readFileSync(process.env.USERPROFILE + '/.dsh/pro
 2. 关闭所有 DSH 进程，确认 `node_modules\dsh-skin-silver-wolf-topic` 不再被占用。
 3. 用完整的新版本包重新安装，或解包后把完整包目录复制到 profile 的 `node_modules\dsh-skin-silver-wolf-topic`。
 4. 确保 profile `package.json` 的依赖指向完整包路径/版本，锁文件也同步更新；**写入 JSON 必须使用 UTF-8 无 BOM**（PowerShell 5.1 的 `Set-Content -Encoding UTF8` 会写 BOM，DSH 的 `JSON.parse` 会报 `Unexpected token` 而启动失败）。
-5. 重新启动 DSH，进入“设置 → 皮肤”确认 2.1.0 已加载，并确认壁纸资源为 `assets/silver-wolf-chat.webp`。
+5. 重新启动 DSH，进入“设置 → 皮肤”确认 2.1.1 已加载，并确认壁纸资源为 `assets/silver-wolf-chat.webp`。
 
 ### 6.3 回滚
 
@@ -204,23 +204,23 @@ node -e "const p=require('fs').readFileSync(process.env.USERPROFILE + '/.dsh/pro
 | 预览返回 415/404 | 预览扩展名不受支持（支持 png/jpg/jpeg/webp/gif/svg）或文件缺失/路径逃逸 | 在 `skin.json.preview` 中使用受支持的相对路径并确认文件存在 |
 | 切换成功但重启后仍是官方/旧皮肤 | Host 持久化 `active` 被其他操作覆盖，或 `persisted:false`（状态文件写入失败）；或只刷新了页面 | 完全退出 DSH 再打开；检查 `silver-wolf-manager-state.json` 是否可写；在“设置 → 皮肤”重新选择并观察 `restartRequired` 提示 |
 | 设置页、侧栏或新组件仍为官方灰黑色 | 皮肤 token 被官方或其他样式覆盖，或 DSH 新版本改了哈希类名 | 当前版本基准为 0.4.0-rc.1；确认 `skin.css` token 规则为 `html body[data-dsh-silver-wolf]`；如仍未覆盖，记录组件截图/类名/新 token 并按 SELECTORS 审计补规则 |
-| 菜单（如选择模型）半透明 | 旧版本未覆盖菜单表面 token，或第三方样式覆盖 | 使用 2.1.0 并完整重启；菜单表面应为实色、无 backdrop-filter；确认 `--dsw-menu-surface-fill` 与 `--dsw-specific-menu` 未被覆盖 |
+| 菜单（如选择模型）半透明 | 旧版本未覆盖菜单表面 token，或第三方样式覆盖 | 使用 2.1.1 并完整重启；菜单表面应为实色、无 backdrop-filter；确认 `--dsw-menu-surface-fill` 与 `--dsw-specific-menu` 未被覆盖 |
 | 浅色外观下上下文侧栏仍是白色 | 外部插件按 `data-ds-dark-theme` 选色 | 当前版本强制保留 `data-ds-dark-theme`；确认 body 同时存在 `data-ds-dark-theme` 和 `data-dsh-silver-wolf`；仍异常时检查外部插件是否在独立窗口/canvas |
-| 左上角“应用/编辑”按钮仍是灰色或圆角 | 样式注入失败，或不是 Windows Desktop 环境 | Windows 顶部按钮样式自 1.3.5 引入并在 2.1.0 保留，需完整重启；**点击后的系统原生菜单弹层**仍由 Windows 绘制，CSS 无法修改 |
-| 顶部“应用/编辑”下方出现一条没有网格的色带 | 0.4.0 插件管理页粘性标题遮罩选择器未命中 | 使用 2.1.0；规则为 `.V7pFBG_pageBar:is([data-plugin-bar], [data-natural])::before`（同时兼容 `data-natural`），在遮罩上补齐 4px 网格 |
+| 左上角“应用/编辑”按钮仍是灰色或圆角 | 样式注入失败，或不是 Windows Desktop 环境 | Windows 顶部按钮样式自 1.3.5 引入并在 2.1.1 保留，需完整重启；**点击后的系统原生菜单弹层**仍由 Windows 绘制，CSS 无法修改 |
+| 顶部“应用/编辑”下方出现一条没有网格的色带 | 0.4.0 插件管理页粘性标题遮罩选择器未命中 | 使用 2.1.1；规则为 `.V7pFBG_pageBar:is([data-plugin-bar], [data-natural])::before`（同时兼容 `data-natural`），在遮罩上补齐 4px 网格 |
 | 骇入大窗口/小窗口不出现 | 调校中关闭了 `hackEnabled`、未处于工作状态、不是当前使用皮肤，或页面仍在旧 bundle | 在“设置 → 皮肤 → 银狼 · 主题调校 → 骇入窗口”确认开关；确认当前使用银狼并完全重启；大窗口只在工作状态出现 |
-| 小窗口一直显示“运行中…” | 未配对的工具调用（无结果事件）或极旧版本 | 2.1.0 下无 `callId` 的调用 1.4 秒自动转 `done`，运行中最多 3 个，`turn/end` 会结算全部 running；若仍卡住可点「清空小窗口」或检查是否加载了旧包 |
+| 小窗口一直显示“运行中…” | 未配对的工具调用（无结果事件）或极旧版本 | 2.1.1 下无 `callId` 的调用 1.4 秒自动转 `done`，运行中最多 3 个，`turn/end` 会结算全部 running；若仍卡住可点「清空小窗口」或检查是否加载了旧包 |
 | 小窗口显示“失败×”但没有错误详情 | 工具返回 `isError: true` 或事件带 `error` | 这是预期三态显示；详情请看会话中的工具结果，装饰小窗不展示错误正文 |
-| 小窗口不是长方形/尺寸异常 | 旧版本 CSS 选择器前缀重复导致 `.swh-window` 规则失效 | 使用 2.1.0；当前宽度为 `min(300px, 68vw)`，关闭按钮 24×24，检查样式是否完整加载 |
-| 拖动窗口时把图标拖出页面，或出现文件拖放遮罩 | 旧版本 `<img>` 未禁用原生拖拽 | 使用 2.1.0；窗口图标设置 `draggable="false"` 且 `pointer-events:none` |
-| 运行命令时拖动窗口卡顿 | 旧版本拖动过程中反复读取布局 | 使用 2.1.0；拖动按 rAF 合并并只写 transform，小窗正文不接收指针事件 |
+| 小窗口不是长方形/尺寸异常 | 旧版本 CSS 选择器前缀重复导致 `.swh-window` 规则失效 | 使用 2.1.1；当前宽度为 `min(300px, 68vw)`，关闭按钮 24×24，检查样式是否完整加载 |
+| 拖动窗口时把图标拖出页面，或出现文件拖放遮罩 | 旧版本 `<img>` 未禁用原生拖拽 | 使用 2.1.1；窗口图标设置 `draggable="false"` 且 `pointer-events:none` |
+| 运行命令时拖动窗口卡顿 | 旧版本拖动过程中反复读取布局 | 使用 2.1.1；拖动按 rAF 合并并只写 transform，小窗正文不接收指针事件 |
 | 点击小窗没有关闭 / 点哪里都能拖 | 只有小窗标题栏可拖动与点击关闭；非 running 时点击标题栏才关闭 | 点击右上角关闭按钮（始终可关闭），或等状态转为 done/error 后点击标题栏；running 时点击标题栏不会关闭 |
-| 提问步骤时小窗口没有收起 | `uiSession:sessionStatus` 服务不可用且事件名不匹配，或仍在旧版本 | 使用 2.1.0；确认 `exports.inject` 含 `uiSession` 与 `uiSession:sessionStatus`；查看浏览器控制台的 `[silver-wolf]` 日志 |
+| 提问步骤时小窗口没有收起 | `uiSession:sessionStatus` 服务不可用且事件名不匹配，或仍在旧版本 | 使用 2.1.1；确认 `exports.inject` 含 `uiSession` 与 `uiSession:sessionStatus`；查看浏览器控制台的 `[silver-wolf]` 日志 |
 | 调整小窗口上限无效/数字框输入被重置 | 未当前使用银狼；或输入非法/为空；数字框只在失焦/Enter 提交 | 切换到银狼；输入 1–40 后按 Enter 或移开焦点；滑杆与数字框都需 `hackEnabled` 开启 |
 | 小窗口上限已调大但没有更多同时窗口 | 运行中小窗最多 3 个是独立规则；`hackMaxWindows` 控制的是同时在场的总窗口数 | 这是设计行为；完成/失败的状态窗口会保留在场，直到被新窗口 FIFO 挤出或手动清空 |
 | GitHub 安装失败 | pnpm git 依赖策略限制 | 临时按第 2 节调整 `blockExoticSubdeps`；或改用 npm/本地 tgz |
 | DSH 启动报 `Unexpected token '﻿'` / JSON 解析失败 | profile 的 JSON 被写成 UTF-8 BOM | 用支持无 BOM 的编辑器/Python/Node 把 `package.json`、patch、lock 相关文件转成 UTF-8 无 BOM；不要用旧 PowerShell 5.1 的 `Set-Content -Encoding UTF8` 直接重写 |
-| `npm pack` 里出现旧 PNG/原图或缺少 webp | 使用了旧版 `files` 白名单或旧缓存 | 使用 2.1.0 的 `package.json`；`npm pack --dry-run --json` 应只有 20 个文件，包含 `assets/silver-wolf-chat.webp` 与 `preview/*.webp`，不含 `assets/original/` 与旧 PNG |
+| `npm pack` 里出现旧 PNG/原图或缺少 webp | 使用了旧版 `files` 白名单或旧缓存 | 使用 2.1.1 的 `package.json`；`npm pack --dry-run --json` 应只有 20 个文件，包含 `assets/silver-wolf-chat.webp` 与 `preview/*.webp`，不含 `assets/original/` 与旧 PNG |
 | 升级后 npm 包内容与预期不一致 | tarball 由旧文件缓存或未重新打包 | 检查 `npm pack --dry-run` 文件列表；以 `package.json` 的 `files` 白名单为准 |
 
 ## 8. 卸载、清理与本地数据
@@ -291,7 +291,7 @@ node --test tests/*.test.mjs
 
 发布前逐项确认：
 
-1. `package.json` 的 `version`（2.1.0）与 `engines.dsh`、`lib/client.js` 的 `VERSION` 同步更新；
+1. `package.json` 的 `version`（2.1.1）与 `engines.dsh`、`lib/client.js` 的 `VERSION` 同步更新；
 2. `skin.json` 的 `dshCompatibility` 更新为 `0.4.0rc1`（对应验证基准 0.4.0-rc.1），`modes` 为 `["dark"]`；`preview.dark` 指向 `preview/dark.webp`；
 3. `CHANGELOG.md` 记录本版本变更与验证过的 DSH 版本并更新版本速查表；
 4. `README.md`、`INSTALL.md`、`SELECTORS.md`、`ASSETS.md` 的版本、安装方式、选择器、资产与权限说明保持同步；

@@ -13,6 +13,7 @@
 
 | 皮肤版本 | 验证的 DSH Desktop 基准 | 主要主题 |
 |---|---|---|
+| 2.1.1 | 0.4.0-rc.1 | 移除 composer 编辑区聚焦时的青色下划线；版本号递增以刷新 immutable 资源缓存 |
 | 2.1.0 | 0.4.0-rc.1 | 主题调校、工具三态小窗、Host 持久化 active、管理 API 安全/缓存/错误语义、性能与无障碍改进、webp 资产 |
 | 2.0.3 | 0.3.0-rc.4 | 同步兼容声明，补充文档，保留完整包恢复说明 |
 | 2.0.2 | 0.3.0-rc.3 | 审批 `rejectCountdown` / 提问自动拒绝状态样式 |
@@ -36,6 +37,13 @@
 | 1.1.3 | 0.2.2-rc.3 | 适配新版哈希、浅色外观统一深色、菜单实色化 |
 | 1.1.2 | 0.2.2-rc.1 | 设置窗口/portal 皮肤化与包文档 |
 | 1.1.0～1.1.1 | 0.2.1-rc.5 | 内置多皮肤管理器、移除旧 `dsh-skin-manager` 依赖、修复 client import |
+## 2.1.1 — 2026-12-28
+
+### 修复
+
+- 移除输入框（`[data-composer-card]` 内的 `[contenteditable="true"]` / `textarea`）在聚焦/选中时额外绘制的 `inset 0 -2px 0 var(--sw-cyan-500)` 底部青线：`:focus` 与 `:focus-visible` 均显式 `outline: none` + `box-shadow: none`，常规与聚焦态外观一致；聚焦提示仅保留卡片边框 `:focus-within::before` 的蓝色高亮。
+- 版本号从 2.1.0 升至 2.1.1（`package.json` / `lib/client.js` / `skin.css` 头 / 文档 / 测试）：样式与壁纸 URL 带 `?v=` 时使用 `Cache-Control: immutable` 长缓存，递增版本号可保证新样式 URL 刷新，不会命中旧 2.1.0 缓存。
+
 ## 2.1.0 — 2026-12-28
 
 ### 新功能

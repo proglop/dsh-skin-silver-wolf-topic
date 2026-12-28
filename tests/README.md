@@ -1,4 +1,4 @@
-# dsh-skin-silver-wolf-topic 测试基线（v2.1.0）
+# dsh-skin-silver-wolf-topic 测试基线（v2.1.1）
 
 本地可运行的自动化回归基线，只依赖 Node 内置模块（`node:test`、`node:assert`、`node:fs`、`node:vm`、`node:child_process`），**不需要联网安装任何包**。
 测试通过 `tests/plugin-entry.mjs` 导入待测的 `lib/index.js`（自动识别“仓库根目录即包目录”和“包目录在 `dsh-skin-silver-wolf-topic/` 子目录”两种布局），不读取、不写入已安装副本和真实 profile。
@@ -22,7 +22,7 @@ node --test tests/static.test.mjs
 > 注意：Node 24 会把 `node --test tests/` 的位置参数当 glob 解析，目录本身被当成测试文件而报 `MODULE_NOT_FOUND`，所以用上面的 glob 形式。
 > 运行中出现的 `[silver-wolf] manager request failed ...`、`bundle list failed` 是插件在 5xx 路径上自己打的 `console.error`，属于预期日志，不是测试失败。
 
-当前结果（Node v24.16.0）：**103 tests / 103 pass / 0 fail / 0 todo / 0 skip**，约 8s（大部分耗时来自每个写操作用例创建独立 tmp profile）。
+当前结果（Node v24.16.0）：**104 tests / 104 pass / 0 fail / 0 todo / 0 skip**，约 8s（大部分耗时来自每个写操作用例创建独立 tmp profile）。
 
 ## 文件清单
 
@@ -112,7 +112,7 @@ node --test tests/static.test.mjs
 
 ## static.test.mjs 覆盖范围（18：16 通过 + 2 todo）
 
-- `package.json.version` = `client.js VERSION` = `skin.css` 头 `(v2.1.0)` = `2.1.0`。
+- `package.json.version` = `client.js VERSION` = `skin.css` 头 `(v2.1.1)` = `2.1.1`。
 - `skin.json.dshCompatibility` = `0.4.0rc1` ↔ `0.4.0-rc.1` = CSS 头 `Verified against DSH Desktop 0.4.0-rc.1` = `engines.dsh`（`^0.4.0-rc.1` 去掉前缀）；`package.json` 声明了 `engines.dsh`。
 - `skin.json` 的 `id/bodyAttr/package/wiring.id/preview/assets` 与 client 常量（`SKIN_ID`、`ATTR`）、`package.json`、`cordis.patch.yml` 一致；`skin.json` 引用文件、`screenshots.json` 条目在工作副本磁盘上存在。
 - `package.json` 的 `main/icon/exports/files/dsh.bundle.patch` 指向真实文件；`dsh.client` 字段不变。
